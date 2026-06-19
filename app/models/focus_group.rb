@@ -88,6 +88,11 @@ class FocusGroup < ApplicationRecord
     llm_two_pass: 1
   }
 
+  enum :deliberation_strategy, {
+    revise_only: 0,
+    revise_and_vote: 1
+  }
+
   validates :name, presence: true
   validates :sample_size, numericality: { only_integer: true, greater_than: 0 }
   validate :target_demographics_matches_mode

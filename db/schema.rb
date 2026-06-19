@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_13_162710) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_14_120002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -57,6 +57,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_13_162710) do
     t.datetime "completed_at"
     t.datetime "created_at", null: false
     t.datetime "deliberation_started_at"
+    t.integer "deliberation_strategy", default: 0, null: false
     t.text "error_message"
     t.jsonb "exclusion_criteria", default: []
     t.integer "generation_mode", default: 0, null: false
@@ -91,6 +92,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_13_162710) do
     t.text "revision_rationale"
     t.integer "round", default: 0, null: false
     t.integer "status", default: 0, null: false
+    t.text "top_advantage"
+    t.text "top_disadvantage"
     t.datetime "updated_at", null: false
     t.index ["focus_group_id", "round"], name: "index_opinions_on_focus_group_id_and_round"
     t.index ["focus_group_id"], name: "index_opinions_on_focus_group_id"
@@ -132,6 +135,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_13_162710) do
     t.jsonb "segment_insights"
     t.jsonb "strengths"
     t.text "summary"
+    t.jsonb "top_advantages", default: []
+    t.jsonb "top_disadvantages", default: []
     t.datetime "updated_at", null: false
     t.jsonb "weaknesses"
     t.index ["focus_group_id"], name: "index_recommendations_on_focus_group_id", unique: true

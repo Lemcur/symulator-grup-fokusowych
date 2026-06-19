@@ -41,11 +41,18 @@
       </div>
 
       <div>
-        <%= f.label :persona_generator, "Generator person", class: "block font-semibold mb-1" %>
-        <%= f.select :persona_generator,
-              FocusGroup.persona_generators.keys.map { |k| [k.humanize, k] },
+        <%= f.label :deliberation_strategy, "Tryb deliberacji", class: "block font-semibold mb-1" %>
+        <%= f.select :deliberation_strategy,
+              [
+                ["Rewizja po dyskusji", "revise_only"],
+                ["Rewizja + głosowanie na top zaletę/wadę", "revise_and_vote"]
+              ],
               {},
               class: "w-full px-3 py-2 border border-gray-300 rounded" %>
+        <p class="text-xs text-gray-500 mt-1">
+          Głosowanie: każda persona po deliberacji wskazuje JEDNĄ największą zaletę i wadę.
+          Chairman zlicza głosy i wykorzystuje je jako dane konsensusu w raporcie.
+        </p>
       </div>
 
       <div class="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded p-3">

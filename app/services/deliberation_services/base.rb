@@ -18,6 +18,8 @@ module DeliberationServices
         quote: data.fetch("quote"),
         revised: data.fetch("revised"),
         revision_rationale: data.fetch("revision_rationale"),
+        top_advantage: data["top_advantage"],
+        top_disadvantage: data["top_disadvantage"],
         raw_response: data.merge("llm_model" => llm_model, "llm_provider" => llm_provider)
       )
     end

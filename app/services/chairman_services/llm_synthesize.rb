@@ -5,7 +5,8 @@ module ChairmanServices
     end
 
     def call(focus_group:)
-      data = @client.ask(prompt(focus_group), schema: RecommendationSchema)
+      schema = focus_group.revise_and_vote? ? RecommendationWithVoteSchema : RecommendationSchema
+      data = @client.ask(prompt(focus_group), schema: schema)
 
       create_recommendation(
         focus_group: focus_group,
@@ -40,7 +41,7 @@ module ChairmanServices
 
         REWIZJE (kto i dlaczego zmienił zdanie po deliberacji):
         #{format_revisions(focus_group)}
-
+        #{format_votes(focus_group)}
         TWOJE ZADANIE:
         Stwórz syntetyczny raport badawczy. Pamiętaj:
         - Cytuj konkretne osoby przy insights ("Anna (Warszawa, marketing): ...")
@@ -48,7 +49,7 @@ module ChairmanServices
         - W persistent_divisions pokaż gdzie panel pozostał podzielony pomimo dyskusji - to obszary wymagające dalszego badania
         - W segment_insights wyciągnij wzorce między demografiami (np. "młodzi marketingowcy doceniają gamifikację, nauczyciele jej nie ufają")
         - Summary: 3-4 zdania głównego wniosku jak dla decydenta produktowego
-
+        #{tally_instruction(focus_group)}
         Zwróć JSON zgodny ze schematem.
       PROMPT
     end
@@ -80,6 +81,55 @@ module ChairmanServices
         delta = "round0=#{own_zero&.rating}/5 → round1=#{op.rating}/5"
         "- #{op.persona.name}: #{delta}; powód: #{op.revision_rationale}"
       end.join("\n")
+    end
+
+    def format_votes(focus_group)
+      return "" unless focus_group.revise_and_vote?
+
+      voted = voted_opinions(focus_group)
+      return "" if voted.empty?
+
+      ads = voted.map { |op| "- #{op.persona.name}: #{op.top_advantage}" }.join("\n")
+      dis = voted.map { |op| "- #{op.persona.name}: #{op.top_disadvantage}" }.join("\n")
+
+      <<~VOTES
+
+        GŁOSY UCZESTNIKÓW (#{voted.size} osób oddało głos):
+
+        Głosy na największą zaletę:
+        #{ads}
+
+        Głosy na największą wadę:
+        #{dis}
+
+      VOTES
+    end
+
+    def tally_instruction(focus_group)
+      return "" unless focus_group.revise_and_vote?
+
+      voted = voted_opinions(focus_group)
+      return "" if voted.empty?
+
+      <<~TALLY
+
+        DODATKOWO - ZLICZ I PRZEDSTAW GŁOSOWANIE w polach top_advantages i top_disadvantages:
+        - Klastruj semantycznie identyczne głosy (parafraza, synonim, drobna inflexja - ten sam klaster).
+          Przykład: "łatwy onboarding" + "intuicyjny start" + "prosty setup" = 1 klaster z 3 głosami.
+        - Każdy głos trafia do DOKŁADNIE JEDNEGO klastra. Suma `votes` we wszystkich klastrach top_advantages = #{voted.size}.
+          Analogicznie dla top_disadvantages = #{voted.size}.
+        - Jeśli głos jest unikatowy (nikt nie głosował podobnie) - to klaster z votes=1, voters=[ta jedna osoba].
+        - `label` to NEUTRALNY krótki tytuł klastra (3-7 słów, nominalna fraza, nie cytat z konkretnej persony).
+        - `voters` to PEŁNE imiona person które oddały głos należący do klastra. Lista musi mieć dokładnie tyle elementów co `votes`.
+        - Posortuj klastry malejąco po `votes`.
+        - W `strengths` i `weaknesses` priorytetyzuj klastry z >1 głosem; cytuj liczby ("5/#{focus_group.sample_size} uczestników wskazało X jako największą zaletę").
+
+      TALLY
+    end
+
+    def voted_opinions(focus_group)
+      focus_group.opinions.round_one.includes(:persona)
+                 .where.not(top_advantage: nil).where.not(top_advantage: "")
     end
   end
 end

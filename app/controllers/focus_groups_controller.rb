@@ -63,7 +63,7 @@ class FocusGroupsController < ApplicationController
     permitted_dimensions = FocusGroup::DEMOGRAPHIC_SCHEMA.transform_values { |d| d[:buckets] }
     params.require(:focus_group).permit(
       :name, :product_id, :sample_size, :brief_summary, :additional_requirements,
-      :persona_generator, :require_persona_review,
+      :deliberation_strategy, :require_persona_review,
       :target_demographics,
       structured_demographics: permitted_dimensions
     )

@@ -23,6 +23,8 @@ module ChairmanServices
         persuasive_arguments: data.fetch("persuasive_arguments"),
         persistent_divisions: data.fetch("persistent_divisions"),
         segment_insights: data.fetch("segment_insights"),
+        top_advantages: data["top_advantages"] || [],
+        top_disadvantages: data["top_disadvantages"] || [],
         generated_at: Time.current
       )
     end

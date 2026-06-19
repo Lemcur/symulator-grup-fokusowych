@@ -5,7 +5,8 @@ module DeliberationServices
     end
 
     def call(persona:, peer_opinions:)
-      data = @client.ask(prompt(persona, peer_opinions), schema: DeliberationSchema)
+      schema = persona.focus_group.revise_and_vote? ? DeliberationWithVoteSchema : DeliberationSchema
+      data = @client.ask(prompt(persona, peer_opinions), schema: schema)
 
       create_revised_opinion(
         persona: persona,
@@ -53,9 +54,25 @@ module DeliberationServices
         - Pamiętaj o swojej osobowości - osoba sceptyczna pozostaje sceptyczna chyba że ktoś podał MOCNY konkretny argument zmieniający perspektywę
         - Jeśli rewidujesz: rating, pros, cons LUB quote powinny się rzeczywiście zmienić; revision_rationale wyjaśnia który argument Cię przekonał
         - Jeśli nie rewidujesz: zwróć te same wartości co w pierwotnej opinii, revised=false, revision_rationale=""
-
+        #{vote_block(persona)}
         Zwróć JSON zgodny ze schematem.
       PROMPT
+    end
+
+    def vote_block(persona)
+      return "" unless persona.focus_group.revise_and_vote?
+
+      <<~VOTE
+
+        DODATKOWO - ODDAJ SWÓJ GŁOS:
+        Po przemyśleniu wszystkich argumentów grupy (włącznie ze swoim), wskaż:
+        - top_advantage: JEDNĄ największą zaletę produktu dla CIEBIE (jedno zdanie, konkret)
+        - top_disadvantage: JEDNĄ największą wadę dla CIEBIE (jedno zdanie, konkret)
+
+        To Twój "głos" w panelu - chairman zliczy go razem z głosami innych uczestników.
+        Możesz wskazać argument który ktoś z grupy podniósł, jeśli mocno Cię przekonał.
+        Bądź spójny ze swoją osobowością - jeśli jesteś sceptykiem, top_advantage może być umiarkowane ("o ile zadziała offline") a top_disadvantage mocne.
+      VOTE
     end
 
     def format_peer_opinions(peer_opinions)
