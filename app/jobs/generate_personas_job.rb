@@ -1,7 +1,7 @@
 class GeneratePersonasJob < ApplicationJob
   queue_as :default
 
-  MODEL_SPLIT = ["gpt-4o-mini", "claude-haiku-4-5"].freeze
+  MODEL_SPLIT = ["gpt-4o-mini", "gemini-3.5-flash"].freeze
 
   GENERATOR_BY_ENUM = {
     "llm_single_pass" => PersonaGenerators::LlmTwoPassRefine,

@@ -17,7 +17,7 @@ RSpec.describe ChairmanSynthesisJob, :vcr do
       create(:persona, focus_group: focus_group, name: "Karolina Nowak",
              demographics: { "wiek" => "30-34", "plec" => "kobieta", "miasto" => "Kraków", "zawod" => "Junior Accountant" },
              traits: { "wartosci" => ["awans"], "lifestyle" => "do 19", "obawy_zakupowe" => ["porażka"], "styl_komunikacji" => "Analityczny" },
-             llm_model: "claude-haiku-4-5", llm_provider: "anthropic")
+             llm_model: "gemini-3.5-flash", llm_provider: "gemini")
     ]
   end
 
@@ -41,7 +41,7 @@ RSpec.describe ChairmanSynthesisJob, :vcr do
       expect(focus_group.reload.status).to eq("completed")
       expect(focus_group.completed_at).to be_present
       expect(focus_group.synthesis_started_at).to be_present
-      expect(focus_group.chairman.llm_model).to eq("claude-sonnet-4-6")
+      expect(focus_group.chairman.llm_model).to eq("gpt-5.2")
       expect(focus_group.recommendation.summary).to be_present
     end
 

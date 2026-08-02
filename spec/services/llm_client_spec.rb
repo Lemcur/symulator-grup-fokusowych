@@ -8,10 +8,10 @@ RSpec.describe LlmClient do
       expect(client.provider).to eq(:openai)
     end
 
-    it "maps known Anthropic model to anthropic provider" do
-      client = described_class.new(model: "claude-haiku-4-5")
-      expect(client.model).to eq("claude-haiku-4-5")
-      expect(client.provider).to eq(:anthropic)
+    it "maps known Gemini model to gemini provider" do
+      client = described_class.new(model: "gemini-3.5-flash")
+      expect(client.model).to eq("gemini-3.5-flash")
+      expect(client.provider).to eq(:gemini)
     end
 
     it "raises UnknownModelError for an unrecognized model" do
@@ -29,8 +29,8 @@ RSpec.describe LlmClient do
       expect(response.to_s.downcase).to include("warszaw")
     end
 
-    it "executes an Anthropic call and returns content" do
-      client = described_class.new(model: "claude-haiku-4-5")
+    it "executes a Gemini call and returns content" do
+      client = described_class.new(model: "gemini-3.5-flash")
       response = client.ask("Odpowiedz jednym slowem: stolica Polski?")
 
       expect(response.to_s.downcase).to include("warszaw")

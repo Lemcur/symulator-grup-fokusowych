@@ -44,8 +44,8 @@ RSpec.describe ChairmanServices::Base do
       rec = subclass.new.call(
         focus_group: focus_group,
         data: llm_data,
-        llm_model: "claude-sonnet-4-6",
-        llm_provider: "anthropic"
+        llm_model: "gpt-5.2",
+        llm_provider: "openai"
       )
 
       expect(rec).to be_persisted
@@ -65,8 +65,8 @@ RSpec.describe ChairmanServices::Base do
         subclass.new.call(
           focus_group: focus_group,
           data: { "summary" => "tylko summary" },
-          llm_model: "claude-sonnet-4-6",
-          llm_provider: "anthropic"
+          llm_model: "gpt-5.2",
+          llm_provider: "openai"
         )
       }.to raise_error(KeyError)
     end

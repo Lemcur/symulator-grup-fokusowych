@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :chairman do
     focus_group
-    llm_model { "claude-opus-4-7" }
+    llm_model { "gpt-5.2" }
     role { "moderator-analityk badań jakościowych" }
   end
 end

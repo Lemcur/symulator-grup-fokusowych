@@ -1,12 +1,16 @@
 # Focus Group Simulator
 
-A Rails 8 application that simulates focus group research using LLMs (Anthropic Claude, OpenAI GPT and others via `ruby_llm`). Bachelor's thesis project.
+A Rails 8 application that simulates focus group research using LLMs (Google Gemini, OpenAI GPT and others via `ruby_llm`). Bachelor's thesis project.
+
+Models in use: personas are split round-robin between `gpt-4o-mini` (OpenAI) and `gemini-3.5-flash` (Gemini); the chairman synthesis runs on `gpt-5.2` (OpenAI). Mixing two RLHF families for personas is deliberate — see `docs/notatki-do-pracy.md`.
+
+> **Note:** `gemini-3.5-flash` is newer than the model registry bundled with `ruby_llm` 1.15.0, so `LlmClient#ask` passes `assume_model_exists: true`. Model IDs are validated against `LlmClient::PROVIDER_BY_MODEL` instead. Google retires Gemini model IDs fairly aggressively (`gemini-2.0-flash`, the whole `2.5` line and `gemini-3-pro-preview` all returned `no longer available` during development) — prefer stable IDs over `-preview` variants and `-latest` aliases when picking a replacement.
 
 ## Requirements
 
 - Docker Desktop (tested on Windows 11)
 - Git
-- API key for at least one LLM provider (Anthropic / OpenAI / ...)
+- API keys for the providers you use (Gemini / OpenAI / ...)
 
 You do not need to install Ruby or Postgres locally — everything runs in containers.
 
@@ -17,7 +21,7 @@ git clone <repo>
 cd symulator-grup-fokusowych
 
 copy .env.example .env
-# Open .env and fill in at least ANTHROPIC_API_KEY
+# Open .env and fill in GEMINI_API_KEY and OPENAI_API_KEY
 
 docker compose up -d --build
 docker compose exec web bundle exec rails db:create db:migrate db:seed
@@ -105,6 +109,8 @@ docker compose exec web bundle exec rails db:create db:migrate
 **Port 3000 / 5432 / 6379 already in use:** stop local instances (Rails / Postgres / Redis) or change the port mappings in `docker-compose.yml`.
 
 **API key rejected by provider:** check `docker compose exec web env | grep API_KEY`. `.env` is loaded at `up` time — if you added the key after the stack was started, run `docker compose restart web sidekiq`.
+
+**Pages render unstyled / Tailwind classes missing:** the `css` container (`bundle exec rails tailwindcss:watch`) must be running so newly added classes are compiled into `app/assets/builds/tailwind.css`. Check `docker compose ps` — if `css` is absent, start it with `docker compose up -d css`. For a one-shot rebuild without the watcher, run `docker compose exec web bundle exec rails tailwindcss:build`. Hard-refresh the browser (Ctrl+Shift+R) afterwards.
 
 ## Project structure
 

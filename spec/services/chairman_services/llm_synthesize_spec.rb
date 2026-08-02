@@ -22,7 +22,7 @@ RSpec.describe ChairmanServices::LlmSynthesize, :vcr do
     create(:persona, focus_group: focus_group, name: "Karolina Nowak",
            demographics: { "wiek" => "30-34", "plec" => "kobieta", "miasto" => "Kraków", "zawod" => "Junior Accountant" },
            traits: { "wartosci" => ["awans"], "lifestyle" => "do 19", "obawy_zakupowe" => ["porażka"], "styl_komunikacji" => "Analityczny" },
-           llm_model: "claude-haiku-4-5", llm_provider: "anthropic")
+           llm_model: "gemini-3.5-flash", llm_provider: "gemini")
   end
 
   before do
@@ -43,7 +43,7 @@ RSpec.describe ChairmanServices::LlmSynthesize, :vcr do
 
   describe "#call" do
     it "creates Recommendation with summary, lists and rating_distribution" do
-      service = described_class.new(model: "claude-sonnet-4-6")
+      service = described_class.new(model: "gpt-5.2")
       rec = service.call(focus_group: focus_group)
 
       expect(rec).to be_persisted

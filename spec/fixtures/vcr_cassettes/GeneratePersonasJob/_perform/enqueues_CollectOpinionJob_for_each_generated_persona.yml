@@ -240,22 +240,22 @@ http_interactions:
   recorded_at: Mon, 01 Jun 2026 20:32:25 GMT
 - request:
     method: post
-    uri: https://api.anthropic.com/v1/messages
+    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent
     body:
       encoding: UTF-8
-      string: '{"model":"claude-haiku-4-5-20251001","messages":[{"role":"user","content":[{"type":"text","text":"Jesteś
-        projektantem person badawczych dla polskiej grupy fokusowej.\n\nPRODUKT: Aplikacja
-        do nauki języków\nOPIS PRODUKTU: Mobilna aplikacja do nauki języków obcych.\n\nOGRANICZENIA
-        DEMOGRAFICZNE (MUSISZ ZACHOWAĆ):\n- plec: kobieta\n- wiek: 30-34\n- miejsce_zamieszkania:
+      string: '{"contents":[{"role":"user","parts":[{"text":"Jesteś projektantem person
+        badawczych dla polskiej grupy fokusowej.\n\nPRODUKT: Aplikacja do nauki języków\nOPIS
+        PRODUKTU: Mobilna aplikacja do nauki języków obcych.\n\nOGRANICZENIA DEMOGRAFICZNE
+        (MUSISZ ZACHOWAĆ):\n- plec: kobieta\n- wiek: 30-34\n- miejsce_zamieszkania:
         duze_miasto\n\nDOTYCHCZAS ZAPROJEKTOWANI UCZESTNICY GRUPY (1/2):\n1. Julia
         Kowalczyk (25-29, Wrocław, Programistka)\n\nZaprojektuj kogoś WYRAŹNIE INNEGO
-        od powyższych — inne imię (nie powtarzaj nazwisk),\ninne miasto jeśli to możliwe,
+        od powyższych - inne imię (nie powtarzaj nazwisk),\ninne miasto jeśli to możliwe,
         inny typ zawodu, inny styl komunikacji.\nGrupa fokusowa potrzebuje różnorodnych
         perspektyw.\n\n\nPRZYKŁADY DOBRZE NAPISANYCH PERSON (do naśladowania stylu
-        i głębokości):\nPRZYKŁAD 1 — DOBRZE napisana persona:\n{\n  \"name\": \"Anna
+        i głębokości):\nPRZYKŁAD 1 - DOBRZE napisana persona:\n{\n  \"name\": \"Anna
         Kowalska\",\n  \"description\": \"28-letnia specjalistka ds. marketingu w
         warszawskiej agencji. Mieszka z partnerem na Mokotowie. Próbuje od dwóch lat
-        opanować hiszpański — kupiła kilka kursów, żaden nie wszedł jej w nawyk. Trochę
+        opanować hiszpański - kupiła kilka kursów, żaden nie wszedł jej w nawyk. Trochę
         się tego wstydzi.\",\n  \"demographics\": {\n    \"wiek\": \"25-29\",\n    \"plec\":
         \"kobieta\",\n    \"miejsce_zamieszkania\": \"duze_miasto\",\n    \"miasto\":
         \"Warszawa\",\n    \"zawod\": \"Marketing Specialist\"\n  },\n  \"traits\":
@@ -263,7 +263,7 @@ http_interactions:
         \"Pracuje 9-17, wieczorami siłownia lub Netflix. Hiszpański chce w wakacje
         na wyjazd do Walencji.\",\n    \"obawy_zakupowe\": [\"nie chcę kolejnej subskrypcji
         której nie wykorzystam\", \"boję się że to znowu chwilowy zapał\"],\n    \"styl_komunikacji\":
-        \"Bezpośredni, lekko ironiczny\"\n  }\n}\n\nPRZYKŁAD 2 — DOBRZE napisana persona:\n{\n  \"name\":
+        \"Bezpośredni, lekko ironiczny\"\n  }\n}\n\nPRZYKŁAD 2 - DOBRZE napisana persona:\n{\n  \"name\":
         \"Marek Szymański\",\n  \"description\": \"42-letni kierownik logistyki w
         firmie spedycyjnej pod Łodzią. Żona, dwoje dzieci (8 i 12 lat). Awansował
         dwa lata temu, podstawowy angielski ledwo wystarcza mu na maile z dostawcami
@@ -274,14 +274,14 @@ http_interactions:
         \"rodzina\", \"praktyczność\"],\n    \"lifestyle\": \"Praca 8-18, weekendy
         z rodziną. Czasem trening piłki nożnej. Telefon głównie do połączeń i WhatsAppa.\",\n    \"obawy_zakupowe\":
         [\"nie mam czasu na naukę 30 min dziennie\", \"wątpię czy app nauczy mnie
-        tego co potrzebuję — terminologii spedycyjnej\"],\n    \"styl_komunikacji\":
+        tego co potrzebuję - terminologii spedycyjnej\"],\n    \"styl_komunikacji\":
         \"Konkretny, oszczędny, sceptyczny\"\n  }\n}\n\n\nWymyśl JEDNĄ realistyczną
         personę zgodną z ograniczeniami demograficznymi.\nWAŻNE:\n- nie idealizuj
-        — persony mają wady, mieszane uczucia, ograniczenia budżetowe\n- konkretne
+        - persony mają wady, mieszane uczucia, ograniczenia budżetowe\n- konkretne
         miasto, zawód, kontekst życiowy (nie ogólnie \"pracuje w korpo\")\n- opisuj
         językiem prawdopodobnym dla tej osoby (kierownik logistyki z Łodzi mówi inaczej
         niż Marketing Specialist z Warszawy)\n- zachowaj proporcje: 3-4 zdania backstory,
-        3-5 wartości, 2-3 obawy zakupowe\n\nZwróć JSON zgodny ze schematem.\n"}]}],"stream":false,"max_tokens":64000,"output_config":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"name":{"type":"string","description":"Pełne
+        3-5 wartości, 2-3 obawy zakupowe\n\nZwróć JSON zgodny ze schematem.\n"}]}],"generationConfig":{"responseMimeType":"application/json","responseJsonSchema":{"type":"object","properties":{"name":{"type":"string","description":"Pełne
         imię i nazwisko (np. ''Anna Kowalska'')"},"description":{"type":"string","description":"3-4
         zdania backstory: kim jest, gdzie mieszka, czym się zajmuje, jakie ma życie.
         Konkretnie, nie ogólnie."},"demographics_extras":{"type":"object","properties":{"miasto":{"type":"string","description":"Konkretne
@@ -293,14 +293,12 @@ http_interactions:
         zdania o stylu życia"},"obawy_zakupowe":{"type":"array","description":"2-3
         konkretne obawy/wątpliwości tej osoby przy podejmowaniu decyzji zakupowych","items":{"type":"string"}},"styl_komunikacji":{"type":"string","description":"np.
         bezpośredni, dyplomatyczny, emocjonalny, analityczny, ironiczny"}},"required":["wartosci","lifestyle","obawy_zakupowe","styl_komunikacji"],"additionalProperties":false,"description":"Cechy
-        zachowań i preferencji wpływające na decyzje produktowe"}},"required":["name","description","demographics_extras","traits"],"additionalProperties":false}}}}'
+        zachowań i preferencji wpływające na decyzje produktowe"}},"required":["name","description","demographics_extras","traits"],"additionalProperties":false}}}'
     headers:
       User-Agent:
       - Faraday v2.14.2
-      X-Api-Key:
-      - "<ANTHROPIC_API_KEY>"
-      Anthropic-Version:
-      - '2023-06-01'
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -312,97 +310,67 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Date:
-      - Mon, 01 Jun 2026 20:32:33 GMT
+      X-Gemini-Service-Tier:
+      - standard
       Content-Type:
-      - application/json
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Sun, 02 Aug 2026 11:43:45 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=6887
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
-      Connection:
-      - keep-alive
-      Anthropic-Ratelimit-Input-Tokens-Limit:
-      - '50000'
-      Anthropic-Ratelimit-Input-Tokens-Remaining:
-      - '49000'
-      Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-06-01T20:32:29Z'
-      Anthropic-Ratelimit-Output-Tokens-Limit:
-      - '10000'
-      Anthropic-Ratelimit-Output-Tokens-Remaining:
-      - '10000'
-      Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-06-01T20:32:35Z'
-      Anthropic-Ratelimit-Requests-Limit:
-      - '50'
-      Anthropic-Ratelimit-Requests-Remaining:
-      - '49'
-      Anthropic-Ratelimit-Requests-Reset:
-      - '2026-06-01T20:32:27Z'
-      Anthropic-Ratelimit-Tokens-Limit:
-      - '60000'
-      Anthropic-Ratelimit-Tokens-Remaining:
-      - '59000'
-      Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-06-01T20:32:29Z'
-      Request-Id:
-      - req_011CbdBBKucSmDkJroZ1wj2V
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubDomains; preload
-      Anthropic-Organization-Id:
-      - eb6ff7a3-2a1a-4642-96da-bff6e798dd86
-      Traceresponse:
-      - 00-0ac23a4e74b715d2204728054a26d5ee-6aab2b7c55d44d56-01
-      Server:
-      - cloudflare
-      Vary:
-      - Accept-Encoding
-      Cf-Cache-Status:
-      - DYNAMIC
-      Set-Cookie:
-      - _cfuvid=JP.AIy6MUKNC701uUOnBWu9_bp4T6i0tCT58v3cfeJE-1780345946.4041545-1.0.1.1-mSTQVOYmuA87O.WBybjzyQAJadQqURLwaJdNa9let7U;
-        HttpOnly; SameSite=None; Secure; Path=/; Domain=api.anthropic.com
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      X-Robots-Tag:
-      - none
-      Cf-Ray:
-      - a050fcd50b40028d-WAW
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJtb2RlbCI6ImNsYXVkZS1oYWlrdS00LTUtMjAyNTEwMDEiLCJpZCI6Im1zZ18wMUg4UTNhQThWdXN0TDNCbUtRNTU2cjQiLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJuYW1lXCI6XCJLYXRhcnp5bmEgTGV3YW5kb3dza2FcIixcImRlc2NyaXB0aW9uXCI6XCIzMi1sZXRuaWEgbmF1Y3p5Y2llbGthIGFuZ2llbHNraWVnbyB3IGxpY2V1bSB3IEtyYWtvd2llLiBNaWVzemthIHNhbWEgdyBzdGFyeW0gbWllc3prYW5pdSBuYSBQb2Rnw7NyenUsIGt0w7NyYSB3eXJlbW9udG93YcWCYSBzYW1hLiBPZCBsYXQgY2hjaWHFgmEgbmF1Y3p5xIcgc2nEmSB3xYJvc2tpZWdvLCBhYnkgbcOzYyBjenl0YcSHIG9yeWdpbmFsbmUgdGVrc3R5IG9yYXogbGVwaWVqIGtvbXVuaWtvd2HEhyBzacSZIHogYmFiY2nEhSB6ZSBTemN6ZWNpbmEsIGt0w7NyYSBwb2Nob2R6aSB6IFfFgm9jaC4gVWN6eSBwcnpleiBjYcWCeSBkemllxYQsIHdpZWN6b3JhbWkgamVzdCB6bcSZY3pvbmEsIGFsZSBjenVqZSBzacSZIHdpbsSZLCDFvGUgbmllIGRva2/FhGN6ecWCYSB0ZWdvLCBjbyB6YWN6xJnFgmEuXCIsXCJkZW1vZ3JhcGhpY3NfZXh0cmFzXCI6e1wibWlhc3RvXCI6XCJLcmFrw7N3XCIsXCJ6YXdvZFwiOlwiTmF1Y3p5Y2llbGthIGFuZ2llbHNraWVnb1wifSxcInRyYWl0c1wiOntcIndhcnRvc2NpXCI6W1wic2Ftb2Rvc2tvbmFsZW5pZVwiLFwia3VsdHVyYVwiLFwibmllemFsZcW8bm/Fm8SHXCIsXCJyb2R6aW5hXCJdLFwibGlmZXN0eWxlXCI6XCJQcmFjdWplIDgtMTYsIGFrdHl3bmllIHNwxJlkemEgd2Vla2VuZHkgbmEgc3BhY2VyYWNoIHBvIEtyYWtvd2llLCBjaG9kemkgbmEgd3lzdGF3eSBpIGRvIGtpbiBzdHVkeWpueWNoLiBVbmlrYSBkdcW8eWNoIHd5ZGF0a8OzdywgZGJhasSFYyBvIG9zemN6xJlkbm/Fm2NpIG5hIHJlbW9udC4gQ3phc2FtaSBwb2N6dWNpZSB3aW55LCDFvGUgemFtaWFzdCB1Y3p5xIcgd8WCb3NraWVnbywgc2Nyb2xsdWplIHRlbGVmb24uXCIsXCJvYmF3eV96YWt1cG93ZVwiOltcIm9iYXdpYW0gc2nEmSDFvGUga29sZWpuYSBhcGxpa2FjamEgYsSZZHppZSBudWRuYSBpIHBvd3RhcnphasSFY2Egc2nEmSBqYWsgcG9kcsSZY3puaWtpIHN6a29sbmVcIixcIm5pZSBjaGPEmSB3eWRhd2HEhyBkdcW8byBwaWVuacSZZHp5IG5hIGFib25hbWVudCwgbWFtIGp1xbwgTmV0ZmxpeGEgaSBzcG9ydG93Y2FcIixcImJvamUgc2nEmSDFvGUgd8WCb3NraSB3eW1hZ2EgemJ5dCBkdcW8byBzeXN0ZW1hdHljem5laiBwcmFjeSwgxbxlYnkgdG8gdXRyenltYcSHXCJdLFwic3R5bF9rb211bmlrYWNqaVwiOlwiUmVmbGVrc3lqbnksIG1pxJlra2ksIGN6YXNhbWkgc2Ftb2tyeXR5Y3pueSwgbHViaSBkeXNrdXRvd2HEhyBvIG1vdHl3YWNqaSB6YW1pYXN0IHR5bGtvIG8gZmFrdGFjaFwifX0ifV0sInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJzdG9wX3NlcXVlbmNlIjpudWxsLCJzdG9wX2RldGFpbHMiOm51bGwsInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MTk5MSwiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjowLCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfY3JlYXRpb24iOnsiZXBoZW1lcmFsXzVtX2lucHV0X3Rva2VucyI6MCwiZXBoZW1lcmFsXzFoX2lucHV0X3Rva2VucyI6MH0sIm91dHB1dF90b2tlbnMiOjQzNSwic2VydmljZV90aWVyIjoic3RhbmRhcmQiLCJpbmZlcmVuY2VfZ2VvIjoibm90X2F2YWlsYWJsZSJ9fQ==
-  recorded_at: Mon, 01 Jun 2026 20:32:32 GMT
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIntcbiAgXCJuYW1lXCI6IFwiS2Fyb2xpbmEgTWF6dXJcIixcbiAgXCJkZXNjcmlwdGlvblwiOiBcIjMyLWxldG5pYSBmaXpqb3RlcmFwZXV0a2EgeiBQb3puYW5pYSwga3TDs3JhIG9kIHRyemVjaCBsYXQgcHJvd2Fkemkgd8WCYXNueSwgamVkbm9vc29ib3d5IGdhYmluZXQgcmVoYWJpbGl0YWNqaS4gSmVqIGRuaSBzxIUgd3lwZcWCbmlvbmUgY2nEmcW8a8SFIHByYWPEhSBmaXp5Y3puxIUgeiBwYWNqZW50YW1pLCBwcnpleiBjbyB3aWVjem9yYW1pIGJ5d2Egc2tyYWpuaWUgd3lrb8WEY3pvbmEuIENoY2UgcGlsbmllIG5hdWN6ecSHIHNpxJkgasSZenlrYSBuaWVtaWVja2llZ28sIHBvbmlld2HFvCBjb3JheiBjesSZxZtjaWVqIHRyYWZpYWrEhSBkbyBuaWVqIGtsaWVuY2kgenphIGdyYW5pY3ksIGEgZG9kYXRrb3dvIHJvendhxbxhIHd5amF6ZHkgbmEgZG9icnplIHDFgmF0bmUgd2Vla2VuZG93ZSBrb250cmFrdHkgbWVkeWN6bmUgZG8gTmllbWllYy4gRG90eWNoY3phc293ZSBwcsOzYnkgbmF1a2kgeiB0cmFkeWN5am55Y2gga3NpxIXFvGVrIHBvcnp1Y2nFgmEgcG8gdHlnb2RuaXUgeiBicmFrdSBjemFzdSBpIHNpxYIuXCIsXG4gIFwiZGVtb2dyYXBoaWNzX2V4dHJhc1wiOiB7XG4gICAgXCJtaWFzdG9cIjogXCJQb3puYcWEXCIsXG4gICAgXCJ6YXdvZFwiOiBcIkZpempvdGVyYXBldXRrYSwgd8WCYcWbY2ljaWVsa2EgZ2FiaW5ldHVcIlxuICB9LFxuICBcInRyYWl0c1wiOiB7XG4gICAgXCJ3YXJ0b3NjaVwiOiBbXG4gICAgICBcIm5pZXphbGXFvG5vxZvEh1wiLFxuICAgICAgXCJ6ZHJvd2llXCIsXG4gICAgICBcInByYWt0eWN6bm/Fm8SHXCIsXG4gICAgICBcImFtYmljamFcIlxuICAgIF0sXG4gICAgXCJsaWZlc3R5bGVcIjogXCJQcmFjYSBuYSBub2dhY2ggcHJ6ZXogOC0xMCBnb2R6aW4gZHppZW5uaWUsIGNpxIVnxYJ5IGtvbnRha3QgeiBsdWTFum1pLiBDemFzIHdvbG55IHNwxJlkemEgZ8WCw7N3bmllIG5hIHJlZ2VuZXJhY2ppLCBzcGFjZXJhY2ggeiBwc2VtIGkgbmFkcmFiaWFuaXUgc251LlwiLFxuICAgIFwib2Jhd3lfemFrdXBvd2VcIjogW1xuICAgICAgXCJPYmF3aWFtIHNpxJksIMW8ZSBhcGxpa2FjamEgYsSZZHppZSB6Ynl0IG9nw7NsbmEgaSBuaWUgem5hamTEmSB0YW0gcG90cnplYm5lZ28gbWkgc8WCb3duaWN0d2Egc3BlY2phbGlzdHljem5lZ28geiBhbmF0b21paS5cIixcbiAgICAgIFwiQm9qxJkgc2nEmSwgxbxlIG5hdHLEmXRuZSBwcnp5cG9tbmllbmlhIGLEmWTEhSBtaSBwcnplc3prYWR6YcSHIHcgcHJhY3kgaSByb3pwcmFzemHEhyBwb2RjemFzIHNlc2ppIHogcGFjamVudGFtaS5cIixcbiAgICAgIFwixbtlIHphcMWCYWPEmSB6YSByb2N6bnkgYWJvbmFtZW50IHogZ8OzcnksIGEgcG8gdHlnb2RuaXUgcnp1Y8SZIHRvIHcga8SFdCBwcnpleiBicmFrIGVuZXJnaWkuXCJcbiAgICBdLFxuICAgIFwic3R5bF9rb211bmlrYWNqaVwiOiBcIkJlenBvxZtyZWRuaSwgZWtzcHJlc3lqbnksIGFsZSBqZWRub2N6ZcWbbmllIGJhcmR6byBrb25rcmV0bnkgaSBuYXN0YXdpb255IG5hIGZha3R5LlwiXG4gIH1cbn0iLAogICAgICAgICAgICAidGhvdWdodFNpZ25hdHVyZSI6ICJFdVFpQ3VFaUFSRk5NZzhkaXI1SS96Qnl2emE2ZytadHpJc3VMUzI1Q0kySjdEYkpNOWdWN2l1aWhpWXVLVXdmRCt3UUZzb2FzK0VQMUdvYW0vY1NmU2ZjNi9IWTBIcXpvSzNUTVNiNUtEMktsWUhBcnFvd21xQzNqRm1oODRzdEYwcXdjcEljK3RPSGp0MkVhZkNUUngzYzBwcENiU2QyYnhySDc3eUFvYTRHWm5VRWN6TGxTRnNrL2F1d3NSQUNLdlM3S0c0NktSL0JnNDJ3em0vN2l1U2JpdHZDQzBVbHNEYm5XTGlQMFI3bGt2cWEwWVhSMmxRYXhoVzg2V0lMZEZlMmkrcEFMOVR0SzFaSTFNaGdXeCt4NTVRU0tYcktLanhXdi9LUTlST0RvT3pUaWpaTXMyWUhhMVdUWnBWQTBER3JpWTd5b1MzSE5UNklBOFFSMUQ4WDNCdTZtMEdEOGdGdVVIdjFPVWlMVTVFdFp6N1N3bVRVd1M0RE1hVWFpVzlOcXNzei8yQ3d0bDNDWGo2a2FwZEk1YXBwWStrSHpqd3pzYUNvRk5jSXptS0s0eEZZNEh5UDZ1SVMvcnI1dFVLR21VUEN0RERxOVlaQitYcVJieDZyV0M0aE1UdmdGb2ZIbmxiT010MlZpc3dJM0ZScldPdVd5S0ZOSlVSWUhrWTZ0NEYzQ3Q1c2Z1SjZwVUlFL2NrOVZqUHdRd0ZDb1BpdFVsZEFCVnAydzkveUE5anFUOTVZQ2Z6TS8rZWhIOGVlNXgyQ200TU9xTnpKaVZKT1hEVGl2NDk2SUdOTUZmd1pqMDBpWE1jaVNhK3RyMW00VlFaWXRXd2RDTFhLU2VYemFwU1lPdW96VWNLbUpDbUlSMS9paU9NWWFlOWdjdEFIZWI2WURyenhoNWtBVXN0dU1JaUtadGFranpPc3UzMWk5N1k2Vys1aUdxY1ZoMWk0RWtQRld4Z3E4WnpyUURLeXBVcnAxT0tETnhjSWl1VllLZjFaYmQrS0NzSlB1djJmcHF6L3RCTlFOTXpjWFNPUUJqZU9kYlVnZGdWQW1KUVZmWnRZMnpYbWNFSENObHcyWW5UclRkWHNiOXc4R25YYjhIdktSL1JibEw2aDFNTTBWc3NIWU05MlBodzB2YzE2NGtURkR2Wml4RFpYQVk0Z2I0V3FWdGdZaTMvRGJ3YUVtNmpnTS9qZUJSNnYrN00xSnM1SzBvQ2RtRlYxNm8vcER1VmdIRXdFTDRRZGI4M3g2NkFQNWxDWldNMytQKzlNSG9lRGdiRllPTTNuS2R4bnNjOG5pSW1rOFdVVHpiUHdEZkdIdVdrWFVLSUQyRHp2aDRLazNoMWE1dXNXOStXMnpIbEJTc3dkckhvTFZGNGZ0WHNtdmJnb3lMNVZKVGVibFJOcUZkL1lJUVptS2g4ZTQwc3FqcDVxR3Z4TytCb2RpTjJNUWRUU2hMa0ZrQzBPV281RjdTQVExSzhiTmVFWmNSc3dGREp3WUFGbkp5NzdyTWFmSzJUQU1QdCtFMzdvUjIwUGRQWUh4WnBVR2dDR3VVT0NyNStJUllKRGdHb3U2Y0hYU1BVNTh4RVZiYURON3NHUlNZMmtuQmhBVW1ZUzZablFKRVNaWjVPUXZQYVhvMHI0YlgwOWNXTEgybDExc0Y5ZmtUVEg4ZDhNQ3FtK010MkhHR2pyVTZTN1A0dGlBa3paNit5UUI4YytoRk5FTWxqRUJENG1vR1ZOcXVsM2tPU1Fmbjg2UkJxM1BtWmtIWWh0bjZ4SEQvMEV0SVlyWkwyQ0MzZWducFpiRGFxNnlFQjg2Y0xtRjN3MXNTYnE4a3ZScUI3ck91WXBxaVM0WkkyS0xMbmlub1pJYzlHWElidzU5WFpJQnF1Zm9VSUhFb0FFcFVDZTM1VUdRTDhsVG9RODl2UTRMc0VZaURWd1YyRGh3eHU5VFJyck9JVE1VbXlZa0R6V1hFeFlnTUZXM0VWNk85UG5haFk4a3cvaW50bCtmdHU1M0c3MEhzLzU5RXNGSGl6SlBRRjdMNmcreFVmbVJmVjF2QnRwVDBUcVpKUmwxTm9ldDNlRjZ2OVAvYjlMUTdoS0h3RFFrb2JYUHB4K1ZLQUhjVzNLK1djQ080TzRwU0duSVNQamF2SW1jcnFsSHZXWXYvbzBvRVAwVXUzOVBNMWF6dGp1MmFXL0hmSjhwbGlxVlN2cWMwQnNNeitIV3J5L0ZkSnR3VTI0dzR3ZG5LQU5HaWtYSWRUSE9JUTdlc3RaejNoNHpuMGd0VnJtdkFyU3NvNU9IMUpsdnhkdzBrL0RPbm5IeGRaMnZCbmFlNHRobUJYMFh0UXhjV3Q1Qm5KNjdSemJHZENaSHVlWTNiQWcwSS9KeDFtOGxQTjFaeUQ5MHpWS1N5MlVNSDBldHdXWWFxVXR3RWJJd0htaVFHTFVoSDcvN1BiNWRsZXFNNnBTOXgxc1hxNktYbEpldmdxOUtwdEdFVlA4VHlEOVMvNEswSUMvcHVrbXJIN2Q2U2xNcEx0QmN5bm9CWVpOWERXTE9Oem1CcGczUUg1NXRUSGZhTTdXYjFYZzgwR1JkcVA5QWFVRFhpcEJvR216RjhzSFQyNksvVUhWdTNXTzlLOGs4UmM0UTFYMmptNVVLSUtJYitybVgvSDRLTUhRQURNNFNoSWFBWHEwQmlOZG0vUG1GeXc0anlzN0ZkdXVER09xemp3bW1mcHlCbi9wV1k1L2RwUVI0cVQxS3pTTCs0QVN1b0Nrc1MrNEpSQmQxcGwvMFV4WUo3ODBCYUw0em5QeFY4dEFLSDIzaW01bEdLSEN2QS9YZSt1RnlNcGhwQmMyWmtTYmlFVWhOakFEc0xlNnIyZWxxUGdKZGNhV0poY0FjNkJCNldaOGd2Z0hkUzhpOVdLTGdwdTVKSGZTTGRPbzJQVUNJclNBTzI0NjZmeG14eFNUTEpWMXZvR3ovY2lUYXlOdnZlTDlZYlNWejAxVTA0dzBpUTFxdndqSEhuOFVIbXNIY2Q4TTA1REFaZjFGS2xrOEZ1YmxaRzFLTzhmd2Rzak1YRHBQWHZhM2lwUmd2bkl1cGQxeWRVb3Z3ajdERm9QRGRxM25JNXdsNjJiQlBQSm1iRERYNnNQMisxN1NOdUY3MXAvS1Z6alZCTUdzQ2pNYWpLdkdzdGlxbjhGTWVoUE0xc1RhdUNOOU5PVkJhQWFUTVJCaVBrTG5QczZvSFR6S3pESkIvVjdraG5ZdGRVNnZYV0Z4VUNoU2drd0M4OVp6cDh6ZDN6S29EZjB1WHI3RDQxSUZZRkVhY0NNQXVEd3VLMTN5T0FYZUJDVC81NGdrVG5ET3M3a0MyMTJCVGtlUitOZjR2Y0tMY3ZpdTFGN3BiR2hIQm93QmVPVjlrUE96R0xaczJoS0xtU0RXU1hEY3lSU0xqZ2NxL3czUFdLTjl4bmRFWE0zWXNzeG0yTWVaazNDNk1NLzV2R0xGU0xVYkhidUJ0aFhvQ0txdEdjV2FubGNNd0x6M1ZDcUVPY3lWN1ZNRVRqUVoycHVaRkJlSlA0eVNQcW82K2ZQN0dSRTVnNE0vcUErNW4yM3NJVGtTalBOVzhvT2xFMlpBSFRyK0F5ZEhoVzBJbGY5NDF2TXZ2OWl3UE9WTW9pQ0QyZHAyc2dHcFVUQ2ZEZEZZZ0VYU1ZSV0J5WXZ1YzZUQWcrTG5YTFpNdVJFT3RjUk5kUGZURE1jZUxtdVp0VUp6Q2Z6cTJsKytEd3k0Z0JZeEd0WmN6SjkwRFd2WXBCbjZGczBvQkNWQy9BZDl2VWFycE4wblNmWW8yUWpvN2lTUlFqbW1hd3ViRldTUmtrNS9rbjA3OGwxaklLeVB2aG1SNWVHWlBhNmtEK2gxc0lpem9GWThoak5pMTVTVW10K0h1SFlXbUkrMTFTQjZqaU5vWW8zQ1Z4MnNJdlUwV1Jwd1hRMXJLZlNnNkV4Q0RzaUgvdjNaa3plb3JkZG9LVXg5bFNnUHYraitaZFJnQ1ZVQW44TThYUnNNRmJZa0JKQnV5ZkdmT2xPMUFoQ2pFNE5WVjh1K3NaWkNjc0RZZ1Awd0tJOGJ4NWFNeGF4ODB1a1FodjcyaXBua2EwaGtjRTRMRnFSeFoyc2F5bnNzRlNubmtJb2FMUUN1Vi94S3BQUGdPK3ZLSXE2TDFZSU9HSDVmWkhoNlcxT21nTWprbGRSeDg3djkxeGxaRFpRbk1EK1NINW05ZXFkU0M0SEFLcWxQb052eGNkaStkNXB1U1pzb1lsVGtOcnlrdFU0ZUpmYWxIWjdWOUdaUmFpZXhOeFlTN3pZaW1WYWlEbDVXdzNiZWJLUElwNHZkNll6S2poYU1lSGZiR09oOC9qRy9ESEVUVkhjcDdwZ2J4QUFzSVd2Mzlid0JPVU54ekdzSXdNcUdHd3N1cVZ3VG9DSFpXc05YZ2ZNMm9TMHNnOFA2QWRickl4QnRwOEtYRU5KTzM0aWE4ek5aOFVTNmo4cXdjSWIyY0JkZlJtT1k5emxzdHNaL1AvV24vdnlTSUxWSkhmS29CKzRxa2hXay9mVCtHRk0rTE40Si9NdFg1emVKaEdQM3Z6RVowdkdGZk9zcnl2YVBVY0VLZ0dMVWpxR1N5MXVIam9LL3BYbm1SWFhueDFsaTA5UENxQzNTbVU3RFRBTVNJMG1pZk1rd3M4YWRHbUNjaE9yM29TdytBeWxXMjJxMVdzd3o1MUdMSktQVXhsb2kzRFF2OGRKbnRtRk9lWnB5d045ZVBjUTk4ZTNyUlRreXFpMFBuYS81SUwrYVF3dE9WVm5xZDdtMTJXTHduSGMwRVZ3MENSYlhDV1M2ZHIwakxpTzJucnpzWmVJL1BXQ1ZlM3Qzbms4NXRSdmU4UkcrNWt2QjRQM3lYVUpjSlJxb0c1SVdGSHdDY3hobk8va3dPR2ZHQXdteHBVMWFYZ1laYkwrYm5vdTBWNDFLK2JObkxEU2c3SVgraVZHVGUzQ2NaUGcxSDlTZktJcHU5M3ZpazlDWEppV0lZb3Y4WitIOXdCVnRNRjNKTW82RENoMjlKZW9ubFlGVy9nelNCVTFtcWI1M0Y5UVVydkhpNlJtWDd5ZjhVNDFBT3B3YVZEMzRtOFY5WkcyZmtWSnhOd0Z4N0p3ZmxaWDZxZk4vdWVEdjZ3TUhOcm9xSG9YWm56eFE0ZVE1MlhZZkFDdFhkeFJ2a2w1YTQ1eENhZDBNbnlrY256bURrV0dQWTk4cnFQSTU5eG5BY3I4cUpyT1pka2hiaGxZUTQwb05zYUNweUxxc1FMTFU2RjV4UDFFWFEvQThORE1HREhkNVpUTW82U1l1NmxaVlExVTM4MzJJc2JPUXo2a2NEMkRjbFBvcXlDUWJ1aGx2aEhJdnpNQk5iOG9ZbXN6NHp1MDV5QU1scDBXREF6cm1JTEIyaU11R3lCK0hwb2lmc3NCR2RvRzR2VmJUMkxVOE52MFp3aUpwMnlibEVvWkRObkt1L0ZEak1OWkpDYlJVU2REdWI0US9WQ3c2azh1eWRHaUNXSFRMSGFINStRN3JHdTFycWFjQm1iWnQ1cTFaY3d0OW1ZNm1teXRzTjZKUml5SDl2M2k2TnhoWU0rZWs0QzYvK1d1RTRjcmlDNzVTaXBjR0NkKzA0OE9JQWMraDQ5Q2dZREhEUzQ0clpoN01McGpNUGFPS0lRR1YwZGFKNERJVS9zQjVYa3hMRkhyL1VCQWJDMWp1cndCRDIwQkNwWjRMRnRORkFhaUNIbkVmSzdaRFI3OVp1dDhWWUNLL010U2c5ajBqa3czcDdMRllWL2N4Mm5vdnhwY1RYM1ZlTnRVcUZMV051ODdvZFhabFJXRENrZHVhSCtta21Bd3JUbnNBL2tKMlFCanQvbVZDS21hUktpaEtqSEIybFBraHIwcUtaaW1kRUdHcTVRTks2cW5RODhMWWpzdXlXUGZCRVhpVWRQUllQVmoycjQ5c2M1eVhmTytPL2t1V2RnQ3o3dTMwMFBWazZneVUvMFBUSWxMU0lMSHpvZExGYkRjQWNQYnR3WThYdDdhaXorcUdmZ096enJKckFLaWNLQWdrUmFaNEE5dGpCcXBLTXhFTktiRDVJVkZXbXR6YzY4SllCQnRJSW5XcUJwVWZFbElEa1lPNjhSUFRtWkJLYzVCaWdHK1JDTjc3TnRvQ3Q2ZUs1bERMQzZnRlZkWlFBeDhZOVZuZ3UzdEU4Z3cxcEFGc3plOXFOUE9EYXB4NDJ0TG9xeFRkUnVSZTd0Rk91OFdxSGpEODYvQnE0ZXZ6N0tybGVwNlE2b2FrNmZiU2k1eHF3bE9TS25yTElZWHQ3eHRka1VBWjhFQVcyNUpFOVJGYzJydTNiZU9ybUY3WlRsL0dVdjhERDV5c0owWXRtbms3N2RieWRBd1M3OFBuc2FwY3lwZExVbDlTTVVvWW9BeHhqalZ3Unl4S3U2WXRFMkNJaWh3QWU2YUJkcWN2SFAzUFN3VTIvbjA3Tm9zcEhYTGpLYUNRZC9heTZLS1NXbllmbk0xdDl3Zk0zdS8raFI3RnF4d0I5K1U4SCt6bGN2QnZqNjNrVjNOeU8xVWpDQm1oSWxQRnFWNVRVSnE1eHZUM0liTkRnYnhFQ3hVT3BHOGJ0emxBZEpZTERjWlZac0tJTFBneUxTeDJZNXpyZllUZ3A4TU82TDFjTU5pcEh0dTEwNHhzbW4xbzdLOUdHSGJLby9RaDl2SlpMeG5VMjlFY3VPL0lOOWVoUktoTk5zcXZta2tTWWNLSkNQcEQ5djJFN2xKdStza0dVV0g3OWlLeVlCbldldnRhSTIybytVRUtud1ZiZUhRSVlKTkFVS28yYVVrL3BuMEVpU2NCak9WektnVXMxS3pVVi9LQ1BkZnNSSGIxZW4zV2lrSG1mSithRmREQmNlbjZPaUE0S2lpdU5EcTdWdGwvOUJSOExsM2tBdWhIN09jRVViY2hDSmI5RXFNWk8zWHNxeWE4VDllSGlnNkJnSzhwNlZCKy9HSnEvVG0rS2dQZEZQQ1RXVStEcHVCbXQ4V2F6SmQvQmZTalN3N0F6NmtQM1MzTXdWa01OZDNpaFVDZDBVdWJRdEZGMStyTUt3TXpSd3BHQ1hYNXVpdzczb2tocVE5ZTBVWmduZWp6QVFxSnY3WWVydHlRSEhVM2J0N2JxRUR6UVp4MjcxV3ZnRFU1WW1ZbUFRMk9vSmxWMnlGUVpPSm1udW9OR2hnanZvblZzVDEzUktxTGhhRUZSK1U0OWtnYWIxMHB0Wktoa1RYUUtpSnQwbUlRdGx6SXNrT3pyeXJraUIxcFg1U08wam0xMkR3dHdTUzkrQ1luSVJYZG4vQlJSMklXSk04eWtrVUYvZS9DWml2V1JXRkxnWWNyWXBOTmhsd0NvTlRKVHhxRkEyaGhnU1hoS0I0aHl4WmZxVjZqaGNlUEUyVUlrSjFOU1l4cmVvZXl6Z253bTArbS9VemEvZnlSQno4MEdpa2ZvUlJCT25GNmlkeXhKWjZYQUNqcnJGdGx0Q05nK3BnWm9xT1JTR1l0WnVpdTV2UDhCY3M5Mks3eERsVUZsazNrRS9nZkJoTzFId1RuZWNRWU03ZWF3WVFQTHFwTFF1b0hJejZrYUUzWVdKV3VjUjdPNXBrVVVUWHZpVXdGbmF1ZEdoTWs1QnJHdENxMldRbWZRejJIWWlVTWFNZW5CdUtFelZQcWdhUkpQY1cvSTVYbWdkbTJsTzdUODFLV05LQW81WHUyR3JDTTNUOEVGd1J5bGVvWUFYcXhxdlI1VTNsNndQTEhJZ2hvQ2htK3VhK1REb0RjMUoxOHp4OHVENm0rMlppMFFnRG11ZGpmb0tmMnVnc0tFWmM2OVN4Wmh2aUY0aFgrYXJnUVIrdE8iCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAicm9sZSI6ICJtb2RlbCIKICAgICAgfSwKICAgICAgImZpbmlzaFJlYXNvbiI6ICJTVE9QIiwKICAgICAgImluZGV4IjogMAogICAgfQogIF0sCiAgInVzYWdlTWV0YWRhdGEiOiB7CiAgICAicHJvbXB0VG9rZW5Db3VudCI6IDEwNDEsCiAgICAiY2FuZGlkYXRlc1Rva2VuQ291bnQiOiA0NjAsCiAgICAidG90YWxUb2tlbkNvdW50IjogMjcyOCwKICAgICJwcm9tcHRUb2tlbnNEZXRhaWxzIjogWwogICAgICB7CiAgICAgICAgIm1vZGFsaXR5IjogIlRFWFQiLAogICAgICAgICJ0b2tlbkNvdW50IjogMTA0MQogICAgICB9CiAgICBdLAogICAgInRob3VnaHRzVG9rZW5Db3VudCI6IDEyMjcsCiAgICAic2VydmljZVRpZXIiOiAic3RhbmRhcmQiCiAgfSwKICAibW9kZWxWZXJzaW9uIjogImdlbWluaS0zLjUtZmxhc2giLAogICJyZXNwb25zZUlkIjogImF5MXZhcWlMQ0lXaXhOOFBqYkM3LUFVIgp9Cg==
+  recorded_at: Sun, 02 Aug 2026 11:43:45 GMT
 - request:
     method: post
-    uri: https://api.anthropic.com/v1/messages
+    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent
     body:
       encoding: UTF-8
-      string: '{"model":"claude-haiku-4-5-20251001","messages":[{"role":"user","content":[{"type":"text","text":"Oto
-        kandydat na personę dla badania produktu \"Aplikacja do nauki języków\":\n\n{\"name\":\"Katarzyna
-        Lewandowska\",\"description\":\"32-letnia nauczycielka angielskiego w liceum
-        w Krakowie. Mieszka sama w starym mieszkaniu na Podgórzu, która wyremontowała
-        sama. Od lat chciała nauczyć się włoskiego, aby móc czytać oryginalne teksty
-        oraz lepiej komunikować się z babcią ze Szczecina, która pochodzi z Włoch.
-        Uczy przez cały dzień, wieczorami jest zmęczona, ale czuje się winę, że nie
-        dokończyła tego, co zaczęła.\",\"demographics_extras\":{\"miasto\":\"Kraków\",\"zawod\":\"Nauczycielka
-        angielskiego\"},\"traits\":{\"wartosci\":[\"samodoskonalenie\",\"kultura\",\"niezależność\",\"rodzina\"],\"lifestyle\":\"Pracuje
-        8-16, aktywnie spędza weekendy na spacerach po Krakowie, chodzi na wystawy
-        i do kin studyjnych. Unika dużych wydatków, dbając o oszczędności na remont.
-        Czasami poczucie winy, że zamiast uczyć włoskiego, scrolluje telefon.\",\"obawy_zakupowe\":[\"obawiam
-        się że kolejna aplikacja będzie nudna i powtarzająca się jak podręczniki szkolne\",\"nie
-        chcę wydawać dużo pieniędzy na abonament, mam już Netflixa i sportowca\",\"boje
-        się że włoski wymaga zbyt dużo systematycznej pracy, żeby to utrzymać\"],\"styl_komunikacji\":\"Refleksyjny,
-        miękki, czasami samokrytyczny, lubi dyskutować o motywacji zamiast tylko o
-        faktach\"}}\n\nTWOJE ZADANIE: krytycznie oceń tę personę i POPRAW ją.\n\nSprawdź
-        każdy z punktów:\n1. Czy jest zbyt idealizowana? (np. \"kochająca rodzinę
-        + rozwinięta zawodowo + ekologicznie świadoma\" = TAK, popraw)\n2. Czy ma
-        realistyczne wady, ograniczenia budżetowe, niepewności, sprzeczności?\n3.
-        Czy detail (miasto, zawód, kontekst) jest konkretny czy generyczny?\n4. Czy
-        styl komunikacji odzwierciedla jej tło demograficzne i zawodowe?\n5. Czy obawy
-        zakupowe są specyficzne dla TEGO produktu, nie generyczne (\"czy będzie warte
-        ceny\")?\n\nZwróć POPRAWIONĄ wersję w tym samym JSON schemacie.\nZachowaj
-        te same wartości pól demographics (wiek, płeć, miejsce_zamieszkania).\nMożesz
-        zmienić imię, miasto, zawód, opis, wszystkie traits.\n"}]}],"stream":false,"max_tokens":64000,"output_config":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"name":{"type":"string","description":"Pełne
+      string: '{"contents":[{"role":"user","parts":[{"text":"Oto kandydat na personę
+        dla badania produktu \"Aplikacja do nauki języków\":\n\n{\"name\":\"Karolina
+        Mazur\",\"description\":\"32-letnia fizjoterapeutka z Poznania, która od trzech
+        lat prowadzi własny, jednoosobowy gabinet rehabilitacji. Jej dni są wypełnione
+        ciężką pracą fizyczną z pacjentami, przez co wieczorami bywa skrajnie wykończona.
+        Chce pilnie nauczyć się języka niemieckiego, ponieważ coraz częściej trafiają
+        do niej klienci zza granicy, a dodatkowo rozważa wyjazdy na dobrze płatne
+        weekendowe kontrakty medyczne do Niemiec. Dotychczasowe próby nauki z tradycyjnych
+        książek porzuciła po tygodniu z braku czasu i sił.\",\"demographics_extras\":{\"miasto\":\"Poznań\",\"zawod\":\"Fizjoterapeutka,
+        właścicielka gabinetu\"},\"traits\":{\"wartosci\":[\"niezależność\",\"zdrowie\",\"praktyczność\",\"ambicja\"],\"lifestyle\":\"Praca
+        na nogach przez 8-10 godzin dziennie, ciągły kontakt z ludźmi. Czas wolny
+        spędza głównie na regeneracji, spacerach z psem i nadrabianiu snu.\",\"obawy_zakupowe\":[\"Obawiam
+        się, że aplikacja będzie zbyt ogólna i nie znajdę tam potrzebnego mi słownictwa
+        specjalistycznego z anatomii.\",\"Boję się, że natrętne przypomnienia będą
+        mi przeszkadzać w pracy i rozpraszać podczas sesji z pacjentami.\",\"Że zapłacę
+        za roczny abonament z góry, a po tygodniu rzucę to w kąt przez brak energii.\"],\"styl_komunikacji\":\"Bezpośredni,
+        ekspresyjny, ale jednocześnie bardzo konkretny i nastawiony na fakty.\"}}\n\nTWOJE
+        ZADANIE: krytycznie oceń tę personę i POPRAW ją.\n\nSprawdź każdy z punktów:\n1.
+        Czy jest zbyt idealizowana? (np. \"kochająca rodzinę + rozwinięta zawodowo
+        + ekologicznie świadoma\" = TAK, popraw)\n2. Czy ma realistyczne wady, ograniczenia
+        budżetowe, niepewności, sprzeczności?\n3. Czy detail (miasto, zawód, kontekst)
+        jest konkretny czy generyczny?\n4. Czy styl komunikacji odzwierciedla jej
+        tło demograficzne i zawodowe?\n5. Czy obawy zakupowe są specyficzne dla TEGO
+        produktu, nie generyczne (\"czy będzie warte ceny\")?\n\nZwróć POPRAWIONĄ
+        wersję w tym samym JSON schemacie.\nZachowaj te same wartości pól demographics
+        (wiek, płeć, miejsce_zamieszkania).\nMożesz zmienić imię, miasto, zawód, opis,
+        wszystkie traits.\n"}]}],"generationConfig":{"responseMimeType":"application/json","responseJsonSchema":{"type":"object","properties":{"name":{"type":"string","description":"Pełne
         imię i nazwisko (np. ''Anna Kowalska'')"},"description":{"type":"string","description":"3-4
         zdania backstory: kim jest, gdzie mieszka, czym się zajmuje, jakie ma życie.
         Konkretnie, nie ogólnie."},"demographics_extras":{"type":"object","properties":{"miasto":{"type":"string","description":"Konkretne
@@ -414,112 +382,12 @@ http_interactions:
         zdania o stylu życia"},"obawy_zakupowe":{"type":"array","description":"2-3
         konkretne obawy/wątpliwości tej osoby przy podejmowaniu decyzji zakupowych","items":{"type":"string"}},"styl_komunikacji":{"type":"string","description":"np.
         bezpośredni, dyplomatyczny, emocjonalny, analityczny, ironiczny"}},"required":["wartosci","lifestyle","obawy_zakupowe","styl_komunikacji"],"additionalProperties":false,"description":"Cechy
-        zachowań i preferencji wpływające na decyzje produktowe"}},"required":["name","description","demographics_extras","traits"],"additionalProperties":false}}}}'
+        zachowań i preferencji wpływające na decyzje produktowe"}},"required":["name","description","demographics_extras","traits"],"additionalProperties":false}}}'
     headers:
       User-Agent:
       - Faraday v2.14.2
-      X-Api-Key:
-      - "<ANTHROPIC_API_KEY>"
-      Anthropic-Version:
-      - '2023-06-01'
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 529
-      message: "<none>"
-    headers:
-      Date:
-      - Mon, 01 Jun 2026 20:33:24 GMT
-      Content-Type:
-      - application/json
-      Transfer-Encoding:
-      - chunked
-      Connection:
-      - keep-alive
-      X-Should-Retry:
-      - 'true'
-      Request-Id:
-      - req_011CbdBBrHEBwpKC8tBXAz8z
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubDomains; preload
-      Anthropic-Organization-Id:
-      - eb6ff7a3-2a1a-4642-96da-bff6e798dd86
-      Traceresponse:
-      - 00-f7851ebfc3b48c52f21bbfa879ecc875-c2920201492d5b8e-01
-      Server:
-      - cloudflare
-      Vary:
-      - Accept-Encoding
-      Cf-Cache-Status:
-      - DYNAMIC
-      Set-Cookie:
-      - _cfuvid=lU2EqRNbREPljuSHDu7dsPpLxTGEwfJeotyIHbPPhEA-1780345953.4992244-1.0.1.1-g9YVUuYJF1mhehSCSTvjSE_ygxSd727uCG4fT4doqX8;
-        HttpOnly; SameSite=None; Secure; Path=/; Domain=api.anthropic.com
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      X-Robots-Tag:
-      - none
-      Cf-Ray:
-      - a050fd015d01b1ac-WAW
-    body:
-      encoding: ASCII-8BIT
-      string: '{"type":"error","error":{"type":"overloaded_error","message":"Overloaded"},"request_id":"req_011CbdBBrHEBwpKC8tBXAz8z"}'
-  recorded_at: Mon, 01 Jun 2026 20:33:23 GMT
-- request:
-    method: post
-    uri: https://api.anthropic.com/v1/messages
-    body:
-      encoding: UTF-8
-      string: '{"model":"claude-haiku-4-5-20251001","messages":[{"role":"user","content":[{"type":"text","text":"Oto
-        kandydat na personę dla badania produktu \"Aplikacja do nauki języków\":\n\n{\"name\":\"Katarzyna
-        Lewandowska\",\"description\":\"32-letnia nauczycielka angielskiego w liceum
-        w Krakowie. Mieszka sama w starym mieszkaniu na Podgórzu, która wyremontowała
-        sama. Od lat chciała nauczyć się włoskiego, aby móc czytać oryginalne teksty
-        oraz lepiej komunikować się z babcią ze Szczecina, która pochodzi z Włoch.
-        Uczy przez cały dzień, wieczorami jest zmęczona, ale czuje się winę, że nie
-        dokończyła tego, co zaczęła.\",\"demographics_extras\":{\"miasto\":\"Kraków\",\"zawod\":\"Nauczycielka
-        angielskiego\"},\"traits\":{\"wartosci\":[\"samodoskonalenie\",\"kultura\",\"niezależność\",\"rodzina\"],\"lifestyle\":\"Pracuje
-        8-16, aktywnie spędza weekendy na spacerach po Krakowie, chodzi na wystawy
-        i do kin studyjnych. Unika dużych wydatków, dbając o oszczędności na remont.
-        Czasami poczucie winy, że zamiast uczyć włoskiego, scrolluje telefon.\",\"obawy_zakupowe\":[\"obawiam
-        się że kolejna aplikacja będzie nudna i powtarzająca się jak podręczniki szkolne\",\"nie
-        chcę wydawać dużo pieniędzy na abonament, mam już Netflixa i sportowca\",\"boje
-        się że włoski wymaga zbyt dużo systematycznej pracy, żeby to utrzymać\"],\"styl_komunikacji\":\"Refleksyjny,
-        miękki, czasami samokrytyczny, lubi dyskutować o motywacji zamiast tylko o
-        faktach\"}}\n\nTWOJE ZADANIE: krytycznie oceń tę personę i POPRAW ją.\n\nSprawdź
-        każdy z punktów:\n1. Czy jest zbyt idealizowana? (np. \"kochająca rodzinę
-        + rozwinięta zawodowo + ekologicznie świadoma\" = TAK, popraw)\n2. Czy ma
-        realistyczne wady, ograniczenia budżetowe, niepewności, sprzeczności?\n3.
-        Czy detail (miasto, zawód, kontekst) jest konkretny czy generyczny?\n4. Czy
-        styl komunikacji odzwierciedla jej tło demograficzne i zawodowe?\n5. Czy obawy
-        zakupowe są specyficzne dla TEGO produktu, nie generyczne (\"czy będzie warte
-        ceny\")?\n\nZwróć POPRAWIONĄ wersję w tym samym JSON schemacie.\nZachowaj
-        te same wartości pól demographics (wiek, płeć, miejsce_zamieszkania).\nMożesz
-        zmienić imię, miasto, zawód, opis, wszystkie traits.\n"}]}],"stream":false,"max_tokens":64000,"output_config":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"name":{"type":"string","description":"Pełne
-        imię i nazwisko (np. ''Anna Kowalska'')"},"description":{"type":"string","description":"3-4
-        zdania backstory: kim jest, gdzie mieszka, czym się zajmuje, jakie ma życie.
-        Konkretnie, nie ogólnie."},"demographics_extras":{"type":"object","properties":{"miasto":{"type":"string","description":"Konkretne
-        polskie miasto"},"zawod":{"type":"string","description":"Konkretny zawód lub
-        stanowisko"}},"required":["miasto","zawod"],"additionalProperties":false,"description":"Dodatkowe
-        atrybuty demograficzne wymyślone przez LLM (te z ograniczeń są dodawane przez
-        kod)"},"traits":{"type":"object","properties":{"wartosci":{"type":"array","description":"3-5
-        wartości życiowych (np. ''rozwój'', ''rodzina'', ''wolność'')","items":{"type":"string"}},"lifestyle":{"type":"string","description":"1-2
-        zdania o stylu życia"},"obawy_zakupowe":{"type":"array","description":"2-3
-        konkretne obawy/wątpliwości tej osoby przy podejmowaniu decyzji zakupowych","items":{"type":"string"}},"styl_komunikacji":{"type":"string","description":"np.
-        bezpośredni, dyplomatyczny, emocjonalny, analityczny, ironiczny"}},"required":["wartosci","lifestyle","obawy_zakupowe","styl_komunikacji"],"additionalProperties":false,"description":"Cechy
-        zachowań i preferencji wpływające na decyzje produktowe"}},"required":["name","description","demographics_extras","traits"],"additionalProperties":false}}}}'
-    headers:
-      User-Agent:
-      - Faraday v2.14.2
-      X-Api-Key:
-      - "<ANTHROPIC_API_KEY>"
-      Anthropic-Version:
-      - '2023-06-01'
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -531,64 +399,33 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Date:
-      - Mon, 01 Jun 2026 20:33:31 GMT
+      X-Gemini-Service-Tier:
+      - standard
       Content-Type:
-      - application/json
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Sun, 02 Aug 2026 11:43:53 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=7588
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
-      Connection:
-      - keep-alive
-      Anthropic-Ratelimit-Input-Tokens-Limit:
-      - '50000'
-      Anthropic-Ratelimit-Input-Tokens-Remaining:
-      - '49000'
-      Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-06-01T20:33:26Z'
-      Anthropic-Ratelimit-Output-Tokens-Limit:
-      - '10000'
-      Anthropic-Ratelimit-Output-Tokens-Remaining:
-      - '10000'
-      Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-06-01T20:33:34Z'
-      Anthropic-Ratelimit-Requests-Limit:
-      - '50'
-      Anthropic-Ratelimit-Requests-Remaining:
-      - '49'
-      Anthropic-Ratelimit-Requests-Reset:
-      - '2026-06-01T20:33:26Z'
-      Anthropic-Ratelimit-Tokens-Limit:
-      - '60000'
-      Anthropic-Ratelimit-Tokens-Remaining:
-      - '59000'
-      Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-06-01T20:33:26Z'
-      Request-Id:
-      - req_011CbdBFdbMBm6sKCHwmCwev
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubDomains; preload
-      Anthropic-Organization-Id:
-      - eb6ff7a3-2a1a-4642-96da-bff6e798dd86
-      Traceresponse:
-      - 00-baad1903193ee2ca3fc2fae3c2179d19-462151b18c975123-01
-      Server:
-      - cloudflare
-      Vary:
-      - Accept-Encoding
-      Cf-Cache-Status:
-      - DYNAMIC
-      Set-Cookie:
-      - _cfuvid=1pWOVOg2E4MmYTAgr9UPIuK2CWHVrVFAjh_TkSrrTx0-1780346004.804207-1.0.1.1-D0EVJThThYFhgxVjCt.k.aIPmYOvacB.zwN2S8Vb41s;
-        HttpOnly; SameSite=None; Secure; Path=/; Domain=api.anthropic.com
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
-      X-Robots-Tag:
-      - none
-      Cf-Ray:
-      - a050fe42094c2f91-WAW
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJtb2RlbCI6ImNsYXVkZS1oYWlrdS00LTUtMjAyNTEwMDEiLCJpZCI6Im1zZ18wMVduVUxqVHhaOGR0cDRKMnB5QXBwMlMiLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJuYW1lXCI6XCJLYXRhcnp5bmEgTGV3YW5kb3dza2FcIixcImRlc2NyaXB0aW9uXCI6XCIzMi1sZXRuaWEgbmF1Y3p5Y2llbGthIGFuZ2llbHNraWVnbyB3IGxpY2V1bSBpbS4gU8WCb3dhY2tpZWdvIHcgS3Jha293aWUuIE1pZXN6a2Egc2FtYSB3IHN0YXJ5bSBtaWVzemthbml1IG5hIFBvZGfDs3J6dSwga3TDs3JlIHNhbWEgcmVtb250b3dhxYJhLiBPZCBwacSZY2l1IGxhdCBtw7N3aSwgxbxlIG5hdWN6eSBzacSZIHfFgm9za2llZ28gZGxhIGJhYmNpIHplIFN6Y3plY2luYSwgYWxlIG5pZ2R5IG5pZSB6YWN6xJnFgmEgc3lzdGVtYXR5Y3puaWUuIFVjenkgcHJ6ZXogY2HFgnkgZHppZcWELCB3aWVjem9yYW1pIGplc3Qgem3EmWN6b25hLCBwcmFjdWplIHphIG1hxYJvIHphcmFiaWFqxIVjYS4gUG9jenVjaWUgd2lueSBrYXJtaSBqxIUsIGdkeSB3aWR6aSBsZcW8xIVjZSBwb2RyxJljem5pa2ksIGFsZSB6YXp3eWN6YWogbmEgYXBsaWthY2plIG3Ds3dpICdtb8W8ZSBqdXRybycuXCIsXCJkZW1vZ3JhcGhpY3NfZXh0cmFzXCI6e1wibWlhc3RvXCI6XCJLcmFrw7N3XCIsXCJ6YXdvZFwiOlwiTmF1Y3p5Y2llbGthIGFuZ2llbHNraWVnbyB3IGxpY2V1bVwifSxcInRyYWl0c1wiOntcIndhcnRvc2NpXCI6W1wic2Ftb2R6aWVsbm/Fm8SHXCIsXCJibGlza2/Fm8SHIHogYmFiY2nEhVwiLFwicm96d8OzaiB6YXdvZG93eVwiLFwicHJha3R5Y3pub8WbxIdcIl0sXCJsaWZlc3R5bGVcIjpcIlByYWN1amUgOC0xNiwgd2llY3pvcmFtaSB6bcSZY3pvbmEsIHdlZWtlbmR5IGRsYSBzaWViaWUgLSBzcGFjZXJ5LCBrc2nEhcW8a2ksIHNlcmlhbG93ZSBtYXJhdG9ueS4gV3lkYWplIHNpxJkgb3N6Y3rEmWRuaWUsIGJvaSBzacSZIHpvYm93acSFemHFhCBmaW5hbnNvd3ljaC4gSG9iYnk6IG9ic2Vyd293YW5pZSwgY3p5dGFuaWUgcmVjZW56amksIGFsZSByemFka28gZmluYWxpem93YW5pZSBkZWN5emppLlwiLFwib2Jhd3lfemFrdXBvd2VcIjpbXCJKdcW8IGt1cGnFgmFtIHRyenkga3Vyc3kgb25saW5lLCBrdMOzcmUgbWlhxYJ5IGJ5xIcgJ29zdGF0ZWN6bnltIHJvendpxIV6YW5pZW0nIC0gb2Jhd2lhbSBzacSZLCDFvGUgdGEgYXBsaWthY2phIGLEmWR6aWUgcG9kb2JueW0gbWFydHd5bSBpbndlc3R5Y2rEhVwiLFwiTmllIG1hbSBlbmVyZ2lpIHdpZWN6b3JlbSBuYSBrb2xlam55IG9ib3dpxIV6ZWssIG5hd2V0IGplxZtsaSBixJlkemllIHphYmF3bnkgLSBiaW9yxJkgMTAwIHrFgm90eWNoIG1pZXNpxJljem5pZSBpIHPFgmFibyBtbmllIHRvIG1vdHl3dWplXCIsXCJXxYJvc2tpIHVjenkgc2nEmSB3b2xuaWVqIG5pxbwgYW5naWVsc2tpLCBib2rEmSBzacSZIGZydXN0cmFjamkgaSBwb2N6dWNpYSwgxbxlIHptYXJub3dhxYJhbSBwaWVuacSFZHplIG5hIGNvxZssIGNvIHByemVyb8WbbmllIG1vamUgbW/FvGxpd2/Fm2NpXCJdLFwic3R5bF9rb211bmlrYWNqaVwiOlwiU2NlcHR5Y3puYSwgYW5hbGl0eWN6bmEsIGx1YmkgcHJ6ZWFuYWxpem93YcSHIHphbmltIGt1cGksIHptxJljem9uYSBvYmlldG5pY2FtaSwgemHFvGFydGEgdyBodW1vcnplIG5hIHfFgmFzbnkgdGVtYXRcIn19In1dLCJzdG9wX3JlYXNvbiI6ImVuZF90dXJuIiwic3RvcF9zZXF1ZW5jZSI6bnVsbCwic3RvcF9kZXRhaWxzIjpudWxsLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjE1NjcsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjAsImNhY2hlX2NyZWF0aW9uIjp7ImVwaGVtZXJhbF81bV9pbnB1dF90b2tlbnMiOjAsImVwaGVtZXJhbF8xaF9pbnB1dF90b2tlbnMiOjB9LCJvdXRwdXRfdG9rZW5zIjo1MzAsInNlcnZpY2VfdGllciI6InN0YW5kYXJkIiwiaW5mZXJlbmNlX2dlbyI6Im5vdF9hdmFpbGFibGUifX0=
-  recorded_at: Mon, 01 Jun 2026 20:33:30 GMT
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIntcIm5hbWVcIjpcIkthcm9saW5hIE1henVyXCIsXCJkZXNjcmlwdGlvblwiOlwiS2Fyb2xpbmEgcHJvd2FkemkgamVkbm9vc29ib3d5IGdhYmluZXQgZml6am90ZXJhcGlpIHcgUG96bmFuaXUuIFByYWN1amUgZml6eWN6bmllIHBvIDEwIGdvZHppbiBkemllbm5pZSwgcHJ6ZXogY28gY2llcnBpIG5hIGNocm9uaWN6bmUgem3EmWN6ZW5pZSBpIHdpZWN6b3JhbWkgYnJha3VqZSBqZWogZW5lcmdpaSBuYSBjb2tvbHdpZWsuIENoY2UgbmF1Y3p5xIcgc2nEmSBuaWVtaWVja2llZ28gd3nFgsSFY3puaWUgZGxhIHBpZW5pxJlkenksIGxpY3rEhWMgbmEgbGVwaWVqIHDFgmF0bnljaCBwYWNqZW50w7N3IHp6YSBncmFuaWN5LCBhbGUgYnJha3VqZSBqZWogc2lsbmVqIHdvbGkuIE1hIHRlbmRlbmNqxJkgZG8ga3Vwb3dhbmlhIGt1cnPDs3cgcG9kIHdwxYJ5d2VtIGNod2lsb3dlZ28gaW1wdWxzdSwgYnkgcG8ga2lsa3UgZG5pYWNoIHBvcnp1Y2nEhyBqZSB6IHBvY3p1Y2llbSB3aW55IGkgZnJ1c3RyYWNqaS5cIixcImRlbW9ncmFwaGljc19leHRyYXNcIjp7XCJtaWFzdG9cIjpcIlBvem5hxYRcIixcInphd29kXCI6XCJGaXpqb3RlcmFwZXV0a2EsIHfFgmHFm2NpY2llbGthIGdhYmluZXR1XCJ9LFwidHJhaXRzXCI6e1wid2FydG9zY2lcIjpbXCJwcmFnbWF0eXptXCIsXCJiZXpwaWVjemXFhHN0d28gZmluYW5zb3dlXCIsXCLFm3dpxJl0eSBzcG9rw7NqXCJdLFwibGlmZXN0eWxlXCI6XCJQcmFjYSBzdG9qxIVjYSB6IHBhY2plbnRhbWkgb2QgcmFuYSBkbyB3aWVjem9yYS4gUG8gcHJhY3kgbmF0eWNobWlhc3Rvd3kgc3BhZGVrIGVuZXJnaWksIGJlem15xZtsbnkgcmVzZXQgcHJ6ZWQgdGVsZXdpem9yZW0gbHViIHRlbGVmb25lbSBpIG9kc3lwaWFuaWUgdyB3ZWVrZW5keS5cIixcIm9iYXd5X3pha3Vwb3dlXCI6W1wiSW5mYW50eWxuYSBmb3JtYSBuYXVraSAoemJpZXJhbmllIGd3aWF6ZGVrLCBtYXNrb3RraSkgemFjem5pZSBtbmllIHN6eWJrbyBpcnl0b3dhxIcgaSB1em5hbSB0byB6YSBzdHJhdMSZIGN6YXN1IGRsYSBkemllY2kuXCIsXCJBcGxpa2FjamEgYsSZZHppZSB3eW11c3phxIcgY29kemllbm7EhSBuYXVrxJkgcG9kIGdyb8W6YsSFIHV0cmF0eSBwdW5rdMOzdywgY28gcHJ6eSBtb2ltIHptxJljemVuaXUgd3l3b8WCYSB0eWxrbyB6xYJvxZvEhyBpIHBvY3p1Y2llIHBvcmHFvGtpLlwiLFwiWmFwxYJhY8SZIHphIGFib25hbWVudCwgYSBwb3RlbSB6bm93dSBuaWUgb3R3b3J6xJkgYXBsaWthY2ppIHByemV6IG1pZXNpxIVjLCBtYXJudWrEhWMgY2nEmcW8a28gemFyb2Jpb25lIHBpZW5pxIVkemUuXCJdLFwic3R5bF9rb211bmlrYWNqaVwiOlwiUHJhZ21hdHljem55LCBsZWtrbyBjeW5pY3pueSwgYmV6cG/Fm3JlZG5pIGkgbmllY2llcnBsaXd5LlwifVxufSIsCiAgICAgICAgICAgICJ0aG91Z2h0U2lnbmF0dXJlIjogIkVxNGdDcXNnQVJGTk1nL2tlS1NSb2k4U2hvSGpHMUtwdm5VdlgxYjNEZERIaEdidWxLUVhWMGtRVGxSOHdVd0RlY3BaQThzNnZPWmljQ2o4WStNeCtSNitOL1RqYTEzTW1lTTVnOUNDUnc4RFNQK25oU0Y4U2JBdjRYdDFsRnVMZ05idjZOa3FXa21mYzJnL2RValFWS29wbnBXSkI5SFdFT3lIa1dPRW12Y3JHY0JmZWJRWldoY0libzB4ZWpWcVIvVlRYODlabm8rV2NYVnFLWXFHU0FjSGE2L3drdDVsUHhhRXpoZkxpSXVZTERQaEJZZHhZcitoUGRjVkZCRHd6SVRua2hucUt2YVA2QjlxZlo2L21WNzlxc0EwdGp1YmQ0MExZRXhZd0Z0YnpQNjdrZTkvUSt6WHNjVkE2bDNCRUlMbzFDeGdFSTZSUUVZdEhDSzh2ZG1xS1R2RDF6ZWdWTytkenNUS2RCVElMMDRqaTZQU0h6a21hb3RaWWtzSHE5ai91VmYrMjFCdVZVSmp1Wmd6M0I2ZXBjdXZOWVlPbXJXLzk4aDVXM0R6UndUSkhTdDFSQitQK2RDRFlsaHU4czJzRW1PeTN5Q2FkeDVXUXgxVjI5OVMrZDJFOEpYWkZrZEgxTEQyUjBpWDNLY3I3UkpiTW1PSzJhWStDcmdDY1MwZ0l2bzFqVTZOODFDcThuc0hRclo3ODBlTDZRQ0o2NDNIY3IrL2JHVWF6MHVlbWl6VlRDMnNhdWFTUjJMajFWZXZHVkl5TmJmRGdWdEVDeG5YOFdkK0dwK2tQYWk2WFJhcnFLRjFmSUFXd1F3amFFNEw0Z0RjK0R6VS9HS0VoZTVVTG96dVBHMklyY3hzOWd4SnduRmxqRmxHMmRtWmRQNVcwZTRXaldMaGtxVldIVnZ0WXNlOVhEcmxwbVRXQVJUSTZFZjNQNFRrL0xqdmwyOHFZRXUrY0Vhd2s1NTgveXJ6ZnpjeDJ1YmN3M1hqUCtlQm54aHdGMFYvYTVaWk82aEpUS1V2OHMva01adi9IdlBjMXpDQ3F0ek1RMmZiZzJ4eEdRUXg3V05Tb0ErT0d4bGM1KzZwMXAzVjVmaWpwRXgzWDlKbS8yYVZmS0g5YjIwRGdHT2NZWk1lQStqcVg3V3dGQ0hncmZON1VvTUloeUNteUZuSTRFeUFnVm9DaUs0NStXaWl0Z1o0YStGVW9wUGdsYXdYSjh2aXFubGs5T20rUFUxMlAxMVBSTW5WdXRLVklTR0dRMmM1MVlLWFR3N2ZXL0xxT0dJcDhSREZSUTdZa2dSdjg5aEVjVC9FYUt0RW45cThVY2c3MXEycFRRRE5CQmJPb1FvUjNVaDFWcWRVbS81U0pSdGd6TDJSamlSWTRlY3Y0ai9XTTJueUdXMXg0bnZiWG1rRU1wZlNYVUpBMmcwRkwvNHpUQThYeXhOWWZHNGFXaUo0RWZ3NTh4Um9sYVNMNnRqV04zSEthWHNnNE1YcUtGRlNGdEVTdFVkenJFRnBZWmlINjRYRkoveTZDcHpsc1NqL2d5dWhTSlVIbVhDT2lVdll2NHlySXNYUnRIejIyVGlIWEhOQldmd05xcExlbnlFVkxzSnJDbFFTN1pyNkxONGN2eGh6WUxVWFdhamZFMDk4NVE1WW9zOUo2azVyK0VRYXA1b1hSSXV3eGFkVU9vR2RCMzdva2Q3RjRzWTB5UGJjcFRUYkxsdFgzNWVVbnNjM21FNC9Ia01MdjZwMFhsMDdRSWZrQUo1VU9UaW9OM3ZrS2h1V3laZzVNcmpJeWEwVHpoTU1jdml6V0gxTXZFcXhHeTBuVzJ5ODIrMkNBMXhCNFlJMHJxaUtFOXJlS3VhTkRPQkN2QzFxbFkrY1BWdEVtL0xCYldtYVJZRER6U1BGQm9HMERFVXo0YllVYXZldnVoM1kxM0l3bkd5MkxoOThTRWRhdnp2TjZFREl5d0d1eTZJWGlsOVUwQXB0UXhHNC9XdXNMTzlEUHl2ekp6dEFZcTZqOGg5UldxcTBwSmZVV1BaVEZnaG9zMmY2dWh0ZVpJTVI2cGUzcHRZWWtyYU5PbE1ySVJkMVZjd1pnTnBKdjhKYTNja013dWpZeGdGbUlPcHBvemJscitzWHV6MTFwWVArcnhTWE9lZkhhL01iMi9FTTlLc2lEOUtZRHI4eVRwb296b3EveDN2cm9iUVlmQlpGRFdTM01vOE5QSWtTTnR0UE4wbVY0b1lQT2ZPRXFPc0dxTG9uU3BQdUI1Yy9zUDBCSm1aei9PMzZVNVpiTTM0SWRseEFWMjZMQlFWUUgrcUhlL3lTV0U1SEVoTmhPbDZQdVAzNmdYMWw2emVIQ0kyT3lUbnJiNGp6VmNaL3ZhaWNxb3BEK211UkppbjlKYTkrZE5LdlRiZ3Z6ZXZ3WGIyazNKUU9xb09VWEM1aHJKNWZReldXeVhmM05QMU1qQmdLTGQzbmxETlJvNzhleXpMZ2I5dS94SzhpNmcyNEtXamVQcGtnSnJickwxTTNBdlhTNm1BMGxLMU5HYWtvS2tqdTI3MWtuRTZpK1RvRzdOTCtqTyttSGYxMTlWUU5rdFMvVmVRUjZNVjZxdk5PRlNrTUZncjZvYzhYMDhkRWZaY3hRWjJpYld3UkdjYnNlcUppMklvcVZlaGYrbTVrOTV6OGxpbFh3YjBBREtaQkU4UnZZNStlVitzZkdqdnVTdjdFNEtYY0lGdWRrbFVxcHNZclRTR000TldwUURPenlHN0t3VFlWV3Zib20xY0Z2NjM4N0tXK2JDZnY1TzNkb0dybVA4U1BxTVRtRXc2eWNxSmJCdEhOMGFtK3RvY0EvQkQxeXY2WGk0MUJ4Uk5leTltSnkzUFE1QTdzdWl4c2RNTGVqdU9MNDZrK0JPUEt3cUg0TVkyUVppWUw4ZnBTaGRSbWJhaHM3SjlHU3JvaG9GaWJhVmNFU3JnbU9jd0FtY20yYXpKY2N4TG9nNTQrcGdnMUx6ZWg0cGRhSFBvVHFGTEJuT3I2cVRpUkluWjNyc2FsbDdxUmVXcVlrSHJXbmt0dEh2MjE0Sm9ieTVkSnBScGlQRHdsazVTK29vNzN5bG4xN3BzY3c5cTB6NGhDM0RUY1loQWsvMm04ZHdqMGhNWmRNQndVZkJEN1ZiU0hvYlAxYmNPdjQ5N2NpZnpsLzNZNVZJNFR0T2hBdk05eDlxOWs2UGQvWGJvZVRTVnNiUnoxVngzN3hZMGF5Tzh4N0V6a01Pb3hTbHR4OUhpWXVpZjFCa09Pb0RvLzFtcDdqRHlGbGhELzk2bksvNytnY1dGcDhuemk0TXlsV0Z2aWlKQzZUSUJwMzJ3ak5rcUVsYmZCeGc2MzBzRllLTExRS2loNkJqa1EvVTNtR01zUGE5RXJRaDB6bmdTa0taMXRudVB1UWl6ZVdDK0luSFFtTmYzdkNsdkhLb3FiNjM5UnB4UHR1eGVSdUxGN1h4emZmRVoyOFNFdjVRUXlGNkZqSXgwWWZqUzdMQmJvY0p1ZnU2Q2swWEVVcTE4c0pzOWF5QjlDb3d4emxKbVJ1QVZrSTYwU1N6NytWM292V05HYTAwbFc3c3B3SmY1cDdHZTMzaUNSbW5oL2tTVTNMSWRxUjNtZVc5czZDTXhqSzJVVS91V3VGemtmTi9jNDcxNlM3UkFzbEJkU08yNnk2NzI3TDY1WWNPYUhBN1Y2MjA4Yk9tM2wvK3FLS1RBRnZETWpHWHdqQ3ZHVkRHM1ZQbG5CNXFheTNmMjBpUHRtUWN0ekFMNStZanJteFo2OUhCcW41TC9LTFdTbXRGNVV5Z0FUK1lEM2dlV1VuQ2trQTdKUVl2QjgybkkrclMxV1R0M2NTNG5IUDBGc09yVkRKSnRwVTNQVG1mNklZdHk5U1U0bGl6TlpMMHhoTFMwcFJzSTZxdm4xZDk3M2pGRVdaY0dXZGhqMHV3czFuV09NbXZSYllyQmNIS2xjQjBYaDNCbVlZajdsbVlkNGwwUzNsL1MrM1ZJN2p6MUJveEEya2l2Ty9TZFdYRmlSYVJ6NHR1Vjk1bjRWR0hvdm1NQnR2NmdTdUFXOXFwVEJPb1JaQlkrQUJVR3VyNW1XRTNQQmpmQllQYWVzZXN5dldWTUh5RnNva1FQYlNwZ29scG8xcENrWUFITTYwVWtiNmhWZUpPWlNsVW1McnliQTdNZlNkTlp2a29WTXhQRWlHa1c2K2dmMmtIQnZiYyt2S2JEdzRDVll4QmZjajBGZlRTOHJ0Y29DUzRtQlUwcSthaGVPcWs3WHRoWDk0MS9qVkIyVlJGWnFBZFBzLytjaDlUQXo5MXVKSmN5cDc2R3VRTFNrQ2luTmNSMDVhVVpJeElpY2kxZyt3aDdzcHFnbnVIZmZYWmZuYmhyLzhmanA0V2tTRHR3T3ZUOWR3M25DNjk1WGN3b2Y3TSswMDNUdmV5RXR3angxVFFJU1dZS1MvcERzWXRTSHEzSnNLNXJhUGhNQ1E3TEZXaEl1ZExZaStxK1phRDdKMTdLK0IzM3lmRjBab3hSbnFKbDZ4OXB6V1YzNmVQallIaCsyTnRWbk1FaXRkNVdGZlNoOGFYSE93dDc4WXZxMEVPcjAzbzBzcmg5VytzMWdOYlRSVFVjSlFkOEI0Yy9qN2ozamJPaHdaa1BwZE92bnU1VXVNb3lLblFFeFFZek5acXYyVnpZc0o5YTZqbVdrV0JqeldvNXkxR1B3WXRJUWJjdEk3ZkRIVzl2ZmdZR2NVL2wxWS9jakdXaVBna1FYS1FSRlRRSkg2OFh2SnVuQy9FK3lQRitwS2YxR2FVZ3Q4QmRqMzYxTkJrWUVHb25kWlh3SlFqTm5rWGcvdTR4Q09VVGJpY29jYzBwSjlXSmMwTU95aEhpbW5lUXFGTnFxd3lrLy8xOGJXOENBbFJrZzJYMitRUHFCZVp2cENISHFTSGtSOGh4dUNiclB3VC9LMmpVTjZ1WTZtdVJLOHdBZG5NK1F5UENFZ2czbU83U0V6dVJEekN0YXcvTFJTcURqYit4QkRMandUN1ZXT2I1VVJ6U2htbWd3emVrdjdaa2hFeTR4T0pWN0tSOSs5cTFLU2JqRjVNZ3VKcGtWWk8yMUExdkJVWStBSk1ib0VCdTZYRFVHNlIwbDhGSnVGckFpNEFJQ2pEa2JjZUFBaFp0eTBhOXRjRVhSWFFnNG9Vb3RZVmRSR01MVjZ2M2d0UlROQk1qa3htYWFmeDQ1ejkxU0w2U0twa2FkSUQveEo4aldMbW04VS9HbDJVUWlsaERObXRRY2lrSE96SnhFWFVGaGkyVjMzdTh4NHJ6dVlWMHNYc0NTYlNYelF4VGdWVHlZSTM5aVc3RzE4OVJuZkIySUg4UHhSejVqVGtRZUdQNkJHR0w2TFlDVmdta3lsTWloczZCQVBNdzlyQm5OSHM1NldGM2JmRjZTT0tZRHp4UWg0NG9EVXZMdWJkS2d1MS9uUEVtb2xkYTk1Mm1aVXM2NitCYkhTQ05YUUVja0Q1emhpWEFHK254ejZvUUlDWnNLcGJpWkxlcWtGQmNLNUF3azZ1ZkZaSVk1TithT2tNVVEvZklyKy9ySmwxMGtjaWxKc1VqbGx6eU1KdnZvaDNvZjFqWFp3aGpHVlN6bUVVS3VSZXB5cDAxQjN5R25vdHByMkpTYXpiYTBVeFZubGR5SFFNTVlaK2c2aU9obE5vMlFNQmJHaEV4RWo2WXhabnpaY1FYL0QyMEdhT3UveWhlUkxpSjJhQTd0czNuTUcxT1NFOUs2dXhIQ29neWE2TXRiOE5XM2FWTjhZaGRmODZOWVoyVEgrNTkrUVVMWEgraHRXM01WNjg1RUdhRkF0M1R0TG5EM2dCZW5YUzRUSitGUFBVbHZqdFBNRjB3UEVsanlselk2aUJRMGduUU9yd2ZXYnFONGFYcysvcStNVktGUVppeHVLbVhkZzFCeVhEa2ZPNmZsMkpLRHVHTURTZUZPd2FXNEFlTFpZUTBsb1hOaitrVTRwWlM1eUZnd1IxVXVDZFlEVVFJVWZ1S2FjSlEyUXNSemhkdDN3ZTZrZURONTFyaGRMdFltUy9jc21XWDFzamE0Q2dXUWI4c1p0Z3BWYVgyS3Y0TEluVWhoWDkyZGhLdGhEZ2FIeFh0dzQ2cGw2T1ArS0YvcHpEVFl4MjhzL2JMZXFDU1BmbEE2aE8wNjJxNzU2OG53Yy9VMTVFNjlWZTNOcGpBUmV4YjRHK2IvbXIxcVkxOVNyUFJzODV5MXkxbVNMaHduTG9STjBGTHNtNE1aem9Ub2VBa2JBMXFMWkZ1Qm45eWE3aUVLU2xRNWY4OGkyUHN6K3diTlNMU01RRDhJdWxlQ3l2M2dLYmtRTTZRbFRrbkxLLytFOHFFUklXcytFNVdScHMzdmltK1BKdHZyL0tDQzJaNVdIamQrVk8vTXh0NThJUXlaWjlnWGtKbittc090bkgxOURUZkJaMS92SEh2UUYwVTFQZERDWXd1dllZMkw4RFlpdkp3ckk3QnNBRC9GdmwwcG5rTnc4T2hLR1Jobldna2J1dm1VQWpialgzU04wQ0FoQm8wb3JPWEI2S09tZHdLMGhDSnEvRVRqaEk3a014Slg1RHN5SFBFNVZVZXlOamVydDRWMnBleCt6S2dWcHpKS0dpdFErNHpyQ1MzdkRlUXZaL1dCa3BBVGtvVTRDUEEyQkNQL0VRT0FNa1FJRytrRGh3bG1zQVkwZkd0MllmaXJ4U2JVYlVvWlEzdDU3dlJQSnZCVVFPQloxdCtXUklvQkNydGVML3p4aXVPTWZFak5hMnlyTlFUaHp5aGlXWFE1alVObHJJc2Y2U1Y3NmlNWjNPUkNCQ3ZWQm5HTy9nQ0RUN2t0d2R3MTA2Zm1CUEhxMmdTNE5KVmFnV2ZvWWFwcExyUGxvUXdlYkhoV1c1c0QxUExRSnk1UmNmZGtqQXlOOUVpT0tMTlpOMjJ3UTh4czd2NkVBT2JqN0kzQjBRNklJQTRmZXhjVlJadDNPa0FCU0EwVlM3SFdjSnNubW9RMUh5cm5EaGV0YU5raGdUM29CemczMHpMdUUvOVZUZ3FVc1pvaU1oeW9oOTF6KzhnbnhXdnBJalJhc2g4NXB1QWdRTXU3RERYaDYrYUVyaGlrNFZsS0ExNFFVK1djTHdIUTBXQUw1UVIrdlk3NzJUR0pGVkpZdTdxUi81VVcwcEJIWndZODVxdmI0aS8wUXN6WnZxZGdJTkFmcFFMaExiVGNTUm5NYWl4Z2QzNWNabVVFRDZSbVJVenZkK0tDZ0xOUVVkWCs5THF3bWFsbi9Ld3V5UW9aVDNMMEdGMGtDQ1k9IgogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInJvbGUiOiAibW9kZWwiCiAgICAgIH0sCiAgICAgICJmaW5pc2hSZWFzb24iOiAiU1RPUCIsCiAgICAgICJpbmRleCI6IDAKICAgIH0KICBdLAogICJ1c2FnZU1ldGFkYXRhIjogewogICAgInByb21wdFRva2VuQ291bnQiOiA2NDUsCiAgICAiY2FuZGlkYXRlc1Rva2VuQ291bnQiOiAzODQsCiAgICAidG90YWxUb2tlbkNvdW50IjogMjIxNCwKICAgICJwcm9tcHRUb2tlbnNEZXRhaWxzIjogWwogICAgICB7CiAgICAgICAgIm1vZGFsaXR5IjogIlRFWFQiLAogICAgICAgICJ0b2tlbkNvdW50IjogNjQ1CiAgICAgIH0KICAgIF0sCiAgICAidGhvdWdodHNUb2tlbkNvdW50IjogMTE4NSwKICAgICJzZXJ2aWNlVGllciI6ICJzdGFuZGFyZCIKICB9LAogICJtb2RlbFZlcnNpb24iOiAiZ2VtaW5pLTMuNS1mbGFzaCIsCiAgInJlc3BvbnNlSWQiOiAiY2kxdmFyd1g2NFRzendfNXBmUVkiCn0K
+  recorded_at: Sun, 02 Aug 2026 11:43:53 GMT
 recorded_with: VCR 6.4.0

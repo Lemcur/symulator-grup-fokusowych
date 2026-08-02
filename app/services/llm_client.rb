@@ -2,8 +2,8 @@ class LlmClient
   PROVIDER_BY_MODEL = {
     "gpt-4o-mini"        => :openai,
     "gpt-4o"             => :openai,
-    "claude-haiku-4-5"   => :anthropic,
-    "claude-sonnet-4-6"  => :anthropic
+    "gpt-5.2"            => :openai,
+    "gemini-3.5-flash"   => :gemini
   }.freeze
 
   class UnknownModelError < StandardError; end
@@ -18,7 +18,7 @@ class LlmClient
   end
 
   def ask(prompt, schema: nil)
-    chat = RubyLLM.chat(model: @model, provider: @provider)
+    chat = RubyLLM.chat(model: @model, provider: @provider, assume_model_exists: true)
     chat = chat.with_schema(schema) if schema
     chat.ask(prompt).content
   end

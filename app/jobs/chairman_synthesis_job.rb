@@ -1,7 +1,7 @@
 class ChairmanSynthesisJob < ApplicationJob
   queue_as :default
 
-  CHAIRMAN_MODEL = "claude-sonnet-4-6".freeze
+  CHAIRMAN_MODEL = "gpt-5.2".freeze
 
   def perform(focus_group_id)
     focus_group = FocusGroup.find(focus_group_id)
