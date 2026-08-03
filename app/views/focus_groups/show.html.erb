@@ -1,6 +1,6 @@
 <% content_for :title, @focus_group.name %>
 
-<div class="flex items-start justify-between mb-6">
+<div class="flex items-start justify-between gap-4 mb-6">
   <div>
     <h1 class="text-2xl font-bold"><%= @focus_group.name %></h1>
     <p class="text-gray-600">
@@ -8,6 +8,13 @@
       · N=<%= @focus_group.sample_size %>
     </p>
   </div>
+
+  <%= link_to "Export PDF",
+        report_focus_group_path(@focus_group, autoprint: 1),
+        target: "_blank",
+        rel: "noopener",
+        data: { turbo: false },
+        class: "shrink-0 px-3 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 text-sm font-semibold" %>
 </div>
 
 <%= render "status", focus_group: @focus_group %>

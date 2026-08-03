@@ -52,6 +52,46 @@ RSpec.describe "FocusGroups", type: :request do
     end
   end
 
+  describe "GET /focus_groups/:id/report" do
+    let(:focus_group) do
+      create(:focus_group, user: user, product: product, name: "My Session", status: :completed)
+    end
+
+    it "renders product description, moderator report and every persona opinion" do
+      product.update!(description: "Mobilna aplikacja do nauki jezykow obcych.")
+      create(:recommendation, focus_group: focus_group, summary: "Glowny wniosek z dyskusji.")
+      persona = create(:persona, focus_group: focus_group, name: "Anna Kowalska")
+      create(:opinion, persona: persona, focus_group: focus_group, round: 0,
+             pros: "krotkie lekcje", cons: "obawa o subskrypcje", quote: "sprobuje")
+      create(:opinion, :round_one, persona: persona, focus_group: focus_group,
+             pros: "po deliberacji", cons: "nadal obawy", quote: "tak")
+
+      get report_focus_group_path(focus_group)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Mobilna aplikacja do nauki jezykow obcych.")
+      expect(response.body).to include("Glowny wniosek z dyskusji.")
+      expect(response.body).to include("Anna Kowalska")
+      expect(response.body).to include("krotkie lekcje")
+      expect(response.body).to include("po deliberacji")
+    end
+
+    it "renders without a recommendation when synthesis has not run yet" do
+      focus_group.update!(status: :collecting_opinions)
+
+      get report_focus_group_path(focus_group)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("nie została jeszcze wygenerowana")
+    end
+
+    it "returns 404 for another user's session" do
+      get report_focus_group_path(create(:focus_group))
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
   describe "POST /focus_groups" do
     let(:valid_params) do
       {

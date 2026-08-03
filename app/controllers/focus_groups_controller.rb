@@ -1,5 +1,5 @@
 class FocusGroupsController < ApplicationController
-  before_action :set_focus_group, only: [:show, :status, :approve]
+  before_action :set_focus_group, only: [:show, :status, :report, :approve]
 
   def index
     @focus_groups = current_user.focus_groups.includes(:product).order(created_at: :desc)
@@ -10,6 +10,11 @@ class FocusGroupsController < ApplicationController
 
   def status
     render partial: "status", locals: { focus_group: @focus_group }
+  end
+
+  def report
+    @personas = @focus_group.personas.includes(:opinions).order(:created_at)
+    render layout: "report"
   end
 
   def approve

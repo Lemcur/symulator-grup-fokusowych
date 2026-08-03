@@ -1,0 +1,142 @@
+<% content_for :title, "Raport - #{@focus_group.name}" %>
+<% product = @focus_group.product %>
+<% recommendation = @focus_group.recommendation %>
+
+<header class="mb-8 pb-4 border-b-2 border-gray-800 break-avoid">
+  <p class="text-xs uppercase tracking-widest text-gray-500 mb-1">Raport z badania fokusowego</p>
+  <h1 class="text-3xl font-bold leading-tight"><%= @focus_group.name %></h1>
+  <dl class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-1 text-sm">
+    <div>
+      <dt class="text-gray-500">Produkt</dt>
+      <dd class="font-semibold"><%= product.name %></dd>
+    </div>
+    <div>
+      <dt class="text-gray-500">Liczebność próby</dt>
+      <dd class="font-semibold">N = <%= @focus_group.sample_size %></dd>
+    </div>
+    <div>
+      <dt class="text-gray-500">Status</dt>
+      <dd class="font-semibold"><%= @focus_group.status.humanize %></dd>
+    </div>
+    <div>
+      <dt class="text-gray-500">Zakończono</dt>
+      <dd class="font-semibold">
+        <%= @focus_group.completed_at&.strftime("%Y-%m-%d %H:%M") || "—" %>
+      </dd>
+    </div>
+  </dl>
+</header>
+
+<section class="mb-8 break-avoid">
+  <h2 class="text-xl font-bold mb-3 pb-1 border-b border-gray-300">1. Opis produktu</h2>
+  <div class="report-card bg-white p-5 rounded border border-gray-200">
+    <h3 class="font-semibold text-lg mb-2"><%= product.name %></h3>
+    <p class="whitespace-pre-wrap leading-relaxed"><%= product.description %></p>
+
+    <% if product.images.attached? %>
+      <div class="grid grid-cols-3 gap-3 mt-5">
+        <% product.images.each do |image| %>
+          <%= image_tag image.representation(resize_to_limit: [400, 400]),
+                class: "w-full h-32 object-cover rounded border border-gray-200" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<section class="mb-8">
+  <h2 class="text-xl font-bold mb-3 pb-1 border-b border-gray-300">2. Raport moderatora</h2>
+
+  <% if recommendation %>
+    <% if @focus_group.revise_and_vote? %>
+      <div class="break-avoid">
+        <%= render "votes_aggregation", focus_group: @focus_group, recommendation: recommendation %>
+      </div>
+    <% end %>
+    <div class="break-avoid">
+      <%= render "recommendation", recommendation: recommendation %>
+    </div>
+    <% if @focus_group.chairman %>
+      <p class="text-xs text-gray-500 mt-2">
+        Moderator: <%= @focus_group.chairman.llm_model %>
+        <% if @focus_group.chairman.role.present? %>
+          · <%= @focus_group.chairman.role %>
+        <% end %>
+      </p>
+    <% end %>
+  <% else %>
+    <div class="report-card bg-white p-5 rounded border border-gray-200 text-gray-600">
+      <p>Synteza moderatora nie została jeszcze wygenerowana (status sesji: <%= @focus_group.status.humanize %>).</p>
+    </div>
+  <% end %>
+</section>
+
+<section>
+  <h2 class="text-xl font-bold mb-3 pb-1 border-b border-gray-300">
+    3. Odpowiedzi uczestników (<%= @personas.size %>)
+  </h2>
+
+  <% if @personas.empty? %>
+    <p class="text-gray-600">Brak person w tej sesji.</p>
+  <% else %>
+    <div class="space-y-4">
+      <% @personas.each_with_index do |persona, index| %>
+        <article class="report-card bg-white rounded border border-gray-200 p-5 break-avoid">
+          <div class="flex items-baseline justify-between gap-3 pb-2 mb-3 border-b border-gray-200">
+            <h3 class="font-bold">
+              <span class="text-gray-400 mr-1"><%= index + 1 %>.</span><%= persona.name %>
+            </h3>
+            <span class="text-xs text-gray-500 shrink-0"><%= persona.llm_model %></span>
+          </div>
+
+          <p class="text-sm text-gray-600 mb-2">
+            <%= [persona.demographics&.dig("wiek"),
+                 persona.demographics&.dig("plec"),
+                 persona.demographics&.dig("miasto"),
+                 persona.demographics&.dig("zawod")].compact_blank.join(" · ") %>
+          </p>
+
+          <% if persona.description.present? %>
+            <p class="text-sm whitespace-pre-wrap leading-relaxed mb-3"><%= persona.description %></p>
+          <% end %>
+
+          <% [["Round 0 - opinia prywatna", persona.round_zero_opinion],
+              ["Round 1 - po deliberacji",  persona.round_one_opinion]].each do |label, op| %>
+            <% next unless op %>
+            <div class="border-t border-gray-100 pt-3 mt-3">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs uppercase tracking-wide text-gray-500 font-semibold"><%= label %></span>
+                <span class="font-bold"><%= op.rating %>/5</span>
+              </div>
+
+              <% if op.revised %>
+                <p class="text-xs text-amber-700 mb-2 italic">Zrewidowano: <%= op.revision_rationale %></p>
+              <% end %>
+
+              <p class="text-sm"><strong>Plusy:</strong> <%= op.pros %></p>
+              <p class="text-sm"><strong>Minusy:</strong> <%= op.cons %></p>
+              <p class="text-sm italic mt-1">„<%= op.quote %>"</p>
+
+              <% if op.top_advantage.present? || op.top_disadvantage.present? %>
+                <div class="mt-3 pt-2 border-t border-gray-100 grid grid-cols-2 gap-3">
+                  <div>
+                    <p class="text-xs uppercase tracking-wide text-emerald-700 font-semibold">Głos: top zaleta</p>
+                    <p class="text-sm"><%= op.top_advantage %></p>
+                  </div>
+                  <div>
+                    <p class="text-xs uppercase tracking-wide text-rose-700 font-semibold">Głos: top wada</p>
+                    <p class="text-sm"><%= op.top_disadvantage %></p>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+  <% end %>
+</section>
+
+<footer class="mt-8 pt-3 border-t border-gray-300 text-xs text-gray-500">
+  Wygenerowano <%= Time.current.strftime("%Y-%m-%d %H:%M") %> · Symulator Grup Fokusowych
+</footer>
