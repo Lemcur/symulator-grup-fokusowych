@@ -247,7 +247,7 @@ note right of Persona
 
   GeneratePersonasJob rotuje modele po slotach
   (round-robin), więc grupa ma mix np.
-  GPT-4o-mini i Claude Haiku.
+  GPT-4o-mini i Gemini 3.5 Flash.
 end note
 
 note right of Opinion
@@ -270,9 +270,9 @@ note bottom of Chairman
   (chairman_model wg Halla). Tworzony LAZY w
   ChairmanSynthesisJob (find_or_create_by!) -
   istnieje dopiero w fazie synthesizing.
-  Model: claude-sonnet-4-6 (constant w jobie).
+  Model: gpt-5.2 (constant w jobie).
 
-  Atrybut llm_model (np. "claude-sonnet-4-6",
+  Atrybut llm_model (np. "gpt-5.2",
   "gpt-4o") - kanoniczna nazwa modelu w
   multi-provider mapping LlmClient.
 end note

@@ -51,7 +51,7 @@ DB --> Job : slots (N x slot_demographics)
 Job -> Job : generator_class = GENERATOR_BY_ENUM[\nfocus_group.persona_generator]\n(strategy pattern)
 
 loop dla każdego slotu (sekwencyjnie, i = 0..N-1)
-  Job -> Job : model = MODEL_SPLIT[i % 2]\n(round-robin: GPT-4o-mini /\nClaude Haiku 4.5)
+  Job -> Job : model = MODEL_SPLIT[i % 2]\n(round-robin: GPT-4o-mini /\nGemini 3.5 Flash)
 
   Job -> DB : build_previous_context(focus_group)\n[ładuje persony już utworzone w tej sesji]
   DB --> Job : previous_context\n(lista wcześniejszych person)

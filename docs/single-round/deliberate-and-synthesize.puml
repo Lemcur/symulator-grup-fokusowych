@@ -82,7 +82,7 @@ Syn -> Syn : guard: return\nunless focus_group.synthesizing?
 
 Syn -> DB : update FocusGroup.synthesis_started_at = now
 
-Syn -> DB : Chairman.find_or_create_by!(\nfocus_group: focus_group) do |c|\n  c.llm_model = "claude-sonnet-4-6"\n  c.role = "synthesizer"\nend
+Syn -> DB : Chairman.find_or_create_by!(\nfocus_group: focus_group) do |c|\n  c.llm_model = "gpt-5.2"\n  c.role = "synthesizer"\nend
 DB --> Syn : chairman
 
 note right of Syn
@@ -91,7 +91,7 @@ note right of Syn
   jako constant (CHAIRMAN_MODEL) w jobie.
 end note
 
-Syn -> SynSvc : new(model: "claude-sonnet-4-6").call(\nfocus_group: focus_group)
+Syn -> SynSvc : new(model: "gpt-5.2").call(\nfocus_group: focus_group)
 activate SynSvc
 
 SynSvc -> DB : focus_group.personas.order(:created_at)\n+ opinions.round_one.includes(:persona)\n+ opinions.round_one.where(revised: true)
