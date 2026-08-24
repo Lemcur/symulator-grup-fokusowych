@@ -1,0 +1,56 @@
+@startuml SequenceDiagram_SingleRound_Synthesize
+title Sequence Diagram - Single-Round: synteza chairmana
+
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign center
+skinparam defaultFontSize 16
+skinparam sequenceMessageFontSize 14
+skinparam sequenceParticipantFontSize 16
+skinparam sequenceActorFontSize 16
+skinparam noteFontSize 14
+skinparam titleFontSize 18
+
+actor User
+participant "ChairmanSynthesisJob" as Syn <<asynchronous>>
+participant "ChairmanServices::\nLlmSynthesize" as SynSvc
+database "DB" as DB
+participant "LLM API" as LLM <<external>>
+
+== Synteza rekomendacji (chairman, singleton job) ==
+
+activate Syn
+Syn -> DB : FocusGroup.find(focus_group_id)
+DB --> Syn : focus_group
+
+Syn -> Syn : guard: return\nunless focus_group.synthesizing?
+
+Syn -> DB : update FocusGroup.synthesis_started_at = now
+
+Syn -> DB : Chairman.find_or_create_by!(focus_group: focus_group) do |c|\n c.llm_model = "gpt-5.2" c.role = "synthesizer"\n end
+DB --> Syn : chairman
+
+Syn -> SynSvc : new(model: "gpt-5.2").call(focus_group: focus_group)
+activate SynSvc
+
+SynSvc -> DB : focus_group.personas.order(:created_at) + opinions.round_one.includes(:persona)\n+ opinions.round_one.where(revised: true)
+DB --> SynSvc : personas, round_one_opinions, revisions
+
+SynSvc -> LLM : LlmClient#ask(prompt,schema: RecommendationSchema): - rola: "moderator polskiej grupy fokusowej"\n- materiał: uczestnicy + opinie round=1 +  rewizje z delta round0→round1 - zadanie: summary, strengths, weaknesses,\n agreement_points, persuasive_arguments, persistent_divisions, segment_insights
+LLM --> SynSvc : Recommendation JSON
+
+SynSvc -> DB : rating_distribution = opinions.round_one.group(:rating).count.transform_keys(&:to_s)\n[obliczone po stronie kodu, nie z LLM]
+DB --> SynSvc : rating_distribution
+
+SynSvc -> DB : Recommendation.create!(focus_group, summary, strengths, weaknesses,\nrating_distribution, agreement_points, persuasive_arguments, persistent_divisions,\nsegment_insights, generated_at)
+DB --> SynSvc : recommendation
+
+SynSvc --> Syn : recommendation
+deactivate SynSvc
+
+Syn -> DB : update FocusGroup.status = completed\n+ completed_at = now
+DB --> Syn : ok
+
+Syn ->> User : finalna aktualizacja: "rekomendacja gotowa"
+deactivate Syn
+
+@enduml

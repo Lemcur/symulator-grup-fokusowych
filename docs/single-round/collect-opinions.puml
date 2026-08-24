@@ -3,6 +3,12 @@ title Sequence Diagram - Single-Round + Council: zbieranie opinii prywatnych (ro
 
 skinparam responseMessageBelowArrow true
 skinparam sequenceMessageAlign center
+skinparam defaultFontSize 16
+skinparam sequenceMessageFontSize 14
+skinparam sequenceParticipantFontSize 16
+skinparam sequenceActorFontSize 16
+skinparam noteFontSize 14
+skinparam titleFontSize 18
 
 actor User
 participant "CollectOpinionJob" as Col <<asynchronous>>
@@ -10,17 +16,6 @@ participant "OpinionCollectors::\nLlmBasic" as Svc
 participant "DeliberateJob" as Del <<asynchronous>>
 database "DB" as DB
 participant "LLM API" as LLM <<external>>
-
-note over User, LLM
-  Kontynuacja Diagramu 1 (create-session). Po wygenerowaniu wszystkich
-  Person system uruchamia fan-out N x CollectOpinionJob, bez interakcji
-  użytkownika. User pozostaje na widoku statusu i obserwuje postęp.
-
-  Ten diagram pokazuje fazę zbierania opinii PRYWATNYCH (round=0) -
-  każda Persona wydaje opinię niezależnie, bez wiedzy o opiniach innych.
-  Faza deliberacji (round=1) i synteza chairmana pokazane są na
-  diagramie deliberate-and-synthesize.puml.
-end note
 
 == 1. Zbieranie opinii prywatnych (równolegle, fan-out) ==
 
@@ -30,18 +25,18 @@ note over Col
 end note
 
 activate Col
-Col -> DB : Persona.find(persona_id)\n[wczytuje persone + focus_group + product]
+Col -> DB : Persona.find(persona_id) [wczytuje persone + focus_group + product]
 DB --> Col : persona
 
-Col -> Col : guard: return\nunless focus_group.collecting_opinions?
+Col -> Col : guard: return unless focus_group.collecting_opinions?
 
 Col -> Svc : new(model: persona.llm_model).call(persona)
 activate Svc
 
-Svc -> LLM : LlmClient#ask(prompt, schema: OpinionSchema)\n[prompt = profil persony + opis produktu\n→ "wcielasz się i odpowiadasz JAKO ta osoba"]
+Svc -> LLM : LlmClient#ask(prompt, schema: OpinionSchema)
 LLM --> Svc : JSON: {rating, pros, cons, quote}
 
-Svc -> DB : Opinion.create!(persona, focus_group,\nround: 0, status: collected,\nrating, pros, cons, quote,\nraw_response)
+Svc -> DB : Opinion.create!(persona, focus_group, round: 0, status: collected,\nrating, pros, cons, quote, raw_response)
 DB --> Svc : opinion(round=0)
 
 Svc --> Col : opinion
@@ -49,17 +44,9 @@ deactivate Svc
 
 == 2. Barrier sync (atomic SQL UPDATE - race-free) ==
 
-Col -> DB : UPDATE focus_groups\nSET status = deliberating\nWHERE id = ?\nAND status = collecting_opinions\nAND (SELECT COUNT(*) FROM opinions\n     WHERE focus_group_id = focus_groups.id\n     AND round = 0) >= sample_size
+Col -> DB : UPDATE focus_groups SET status = deliberating\nWHERE id = ? AND status = collecting_opinions AND (SELECT COUNT(*) FROM opinions\n     WHERE focus_group_id = focus_groups.id AND round = 0) >= sample_size
 DB --> Col : rows_affected (0 lub 1)
 
-note right of Col
-  Atomic SQL UPDATE zamiast read-then-check.
-  Dzięki warunkowi WHERE tylko JEDEN z N
-  równoległych jobów dostanie rows=1 -
-  pozostałe rows=0 i return bez akcji.
-  Eliminuje race condition gdyby wiele jobów
-  zakończyło się jednocześnie.
-end note
 
 alt rows == 1 (ten job zakończył ostatnią opinię)
   Col ->> User : aktualizacja statusu:\n"deliberacja: persony czytają cudze opinie..."
@@ -67,15 +54,9 @@ alt rows == 1 (ten job zakończył ostatnią opinię)
     Col -> Del : DeliberateJob.perform_later(persona.id)
   end
 else rows == 0 (jeszcze brakuje opinii lub status zmieniony)
-  Col -> Col : return (nic nie robimy)
+  Col -> Col : return
 end
 
 deactivate Col
-
-note over User
-  Faza druga (deliberacja + synteza) startuje automatycznie.
-  User nadal nie wykonuje akcji, obserwuje widok statusu.
-  Dalszy przebieg: deliberate-and-synthesize.puml.
-end note
 
 @enduml

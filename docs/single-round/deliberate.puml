@@ -1,0 +1,59 @@
+@startuml SequenceDiagram_SingleRound_Deliberate
+title Sequence Diagram - Single-Round: deliberacja person
+
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign center
+skinparam defaultFontSize 16
+skinparam sequenceMessageFontSize 14
+skinparam sequenceParticipantFontSize 16
+skinparam sequenceActorFontSize 16
+skinparam noteFontSize 14
+skinparam titleFontSize 18
+
+actor User
+participant "DeliberateJob" as Del <<asynchronous>>
+participant "DeliberationServices::\nLlmRevise" as DelSvc
+participant "ChairmanSynthesisJob" as Syn <<asynchronous>>
+database "DB" as DB
+participant "LLM API" as LLM <<external>>
+
+== 1. Deliberacja (N równoległych jobów, R=1 runda) ==
+
+activate Del
+Del -> DB : Persona.find(persona_id) [wczytuje X + focus_group]
+DB --> Del : persona X
+
+Del -> Del : guard: return unless focus_group.deliberating?
+
+Del -> DB : peer_opinions_for(X): focus_group.opinions.where(round: 0).where.not(persona_id: X.id)\n.includes(:persona) [anti-anchoring: bez własnej round=0]
+DB --> Del : peer_opinions (N-1)
+
+Del -> DelSvc : new(model: persona.llm_model).call(persona: X, peer_opinions: [...])
+activate DelSvc
+
+DelSvc -> DB : persona.round_zero_opinion [własna opinia round=0]
+DB --> DelSvc : own_opinion
+
+DelSvc -> LLM : LlmClient#ask(prompt, schema: DeliberationSchema): - profil persony X\n- "Twoja poprzednia opinia: ..."- "Opinie innych: [N-1 z etykietami  imie + miasto + zawod + ocena]"\n- "Zmieniasz TYLKO jeśli czyjś argument naprawdę Cię przekonał"
+LLM --> DelSvc : JSON: {rating, pros, cons, quote, revised: bool, revision_rationale}
+
+DelSvc -> DB : Opinion.create!(persona X, focus_group, round: 1, status: collected,rating, pros, cons, quote,\nrevised, revision_rationale, raw_response)
+DB --> DelSvc : opinion(round=1)
+
+DelSvc --> Del : opinion(round=1)
+deactivate DelSvc
+
+== 2. Barrier sync (atomic SQL UPDATE) ==
+
+Del -> DB : UPDATE focus_groups SET status = synthesizing WHERE id = ?\nAND status = deliberating AND (SELECT COUNT(*) FROM opinions WHERE focus_group_id = focus_groups.id\n     AND round = 1) >= sample_size
+DB --> Del : rows_affected (0 lub 1)
+
+alt rows == 1 (ostatni DeliberateJob)
+  Del ->> User : aktualizacja statusu:\n"chairman pisze rekomendację..."
+  Del -> Syn : ChairmanSynthesisJob.perform_later(focus_group.id)
+else rows == 0
+  Del -> Del : return
+end
+deactivate Del
+
+@enduml
