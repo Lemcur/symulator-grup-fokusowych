@@ -90,10 +90,9 @@
           </div>
 
           <p class="text-sm text-gray-600 mb-2">
-            <%= [persona.demographics&.dig("wiek"),
-                 persona.demographics&.dig("plec"),
-                 persona.demographics&.dig("miasto"),
-                 persona.demographics&.dig("zawod")].compact_blank.join(" · ") %>
+            <%= ["wiek", "plec", "miasto", "zawod"]
+                  .map { |k| FocusGroup.bucket_label(k, persona.demographics&.dig(k)) }
+                  .compact_blank.join(" · ") %>
           </p>
 
           <% if persona.description.present? %>

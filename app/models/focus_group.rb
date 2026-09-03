@@ -6,7 +6,10 @@ class FocusGroup < ApplicationRecord
     },
     "plec" => {
       label: "Płeć",
-      buckets: ["kobieta", "mezczyzna", "inna"]
+      buckets: ["kobieta", "mezczyzna", "inna"],
+      bucket_labels: {
+        "mezczyzna" => "mężczyzna"
+      }
     },
     "status_zawodowy" => {
       label: "Status zawodowy",
@@ -18,7 +21,12 @@ class FocusGroup < ApplicationRecord
         "emeryt",
         "urlop_macierzynski",
         "urlop_wychowawczy"
-      ]
+      ],
+      bucket_labels: {
+        "pracujacy" => "pracujący",
+        "wlasna_dzialalnosc" => "własna działalność",
+        "urlop_macierzynski" => "urlop macierzyński"
+      }
     },
     "wyksztalcenie" => {
       label: "Wykształcenie",
@@ -29,7 +37,13 @@ class FocusGroup < ApplicationRecord
         "wyzsze_licencjat",
         "wyzsze_magister",
         "wyzsze_doktorat"
-      ]
+      ],
+      bucket_labels: {
+        "srednie" => "średnie",
+        "wyzsze_licencjat" => "wyższe (licencjat)",
+        "wyzsze_magister" => "wyższe (magister)",
+        "wyzsze_doktorat" => "wyższe (doktorat)"
+      }
     },
     "dochod" => {
       label: "Dochód (netto/mies.)",
@@ -39,7 +53,14 @@ class FocusGroup < ApplicationRecord
         "5000_8000",
         "8000_12000",
         "powyzej_12000"
-      ]
+      ],
+      bucket_labels: {
+        "ponizej_3000" => "poniżej 3000 zł",
+        "3000_5000" => "3000-5000 zł",
+        "5000_8000" => "5000-8000 zł",
+        "8000_12000" => "8000-12000 zł",
+        "powyzej_12000" => "powyżej 12000 zł"
+      }
     },
     "sytuacja_rodzinna" => {
       label: "Sytuacja rodzinna",
@@ -51,13 +72,30 @@ class FocusGroup < ApplicationRecord
         "w_zwiazku_dorosle_dzieci",
         "samotny_rodzic",
         "owdowialy"
-      ]
+      ],
+      bucket_labels: {
+        "w_zwiazku_bez_dzieci" => "w związku, bez dzieci",
+        "w_zwiazku_male_dzieci" => "w związku, małe dzieci",
+        "w_zwiazku_dzieci_szkolne" => "w związku, dzieci szkolne",
+        "w_zwiazku_dorosle_dzieci" => "w związku, dorosłe dzieci",
+        "owdowialy" => "owdowiały"
+      }
     },
     "miejsce_zamieszkania" => {
       label: "Miejsce zamieszkania",
-      buckets: ["wies", "male_miasto", "srednie_miasto", "duze_miasto"]
+      buckets: ["wies", "male_miasto", "srednie_miasto", "duze_miasto"],
+      bucket_labels: {
+        "wies" => "wieś",
+        "male_miasto" => "małe miasto",
+        "srednie_miasto" => "średnie miasto",
+        "duze_miasto" => "duże miasto"
+      }
     }
   }.freeze
+
+  def self.bucket_label(dimension, bucket)
+    DEMOGRAPHIC_SCHEMA.dig(dimension, :bucket_labels, bucket) || bucket.to_s.tr("_", " ")
+  end
 
   belongs_to :product
   belongs_to :user

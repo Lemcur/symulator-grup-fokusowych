@@ -121,7 +121,7 @@
               <div class="space-y-1.5">
                 <% config[:buckets].each do |bucket| %>
                   <label class="flex items-center gap-3 text-sm">
-                    <span class="w-44 text-gray-700"><%= bucket.tr("_", " ") %></span>
+                    <span class="w-44 text-gray-700"><%= FocusGroup.bucket_label(dimension, bucket) %></span>
                     <input type="number"
                            min="0" max="5" step="1" value="0"
                            name="focus_group[structured_demographics][<%= dimension %>][<%= bucket %>]"

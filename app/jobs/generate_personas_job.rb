@@ -8,16 +8,28 @@ class GeneratePersonasJob < ApplicationJob
     "llm_two_pass"    => PersonaGenerators::LlmTwoPassRefine
   }.freeze
 
+  RESUMABLE_STATUSES = ["pending", "generating_personas"].freeze
+
   def perform(focus_group_id)
     focus_group = FocusGroup.find(focus_group_id)
-    return unless focus_group.pending?
+    return unless RESUMABLE_STATUSES.include?(focus_group.status)
 
-    focus_group.update!(status: :generating_personas, started_at: Time.current)
+    focus_group.update!(
+      status: :generating_personas,
+      started_at: focus_group.started_at || Time.current
+    )
 
     generator_class = GENERATOR_BY_ENUM.fetch(focus_group.persona_generator)
     slots = focus_group.expand_slots
+    already_generated = focus_group.personas.count
+
+    if already_generated.positive?
+      Rails.logger.info "[GeneratePersonasJob] FocusGroup #{focus_group.id} - wznowienie, #{already_generated}/#{slots.size} person juz istnieje"
+    end
 
     slots.each_with_index do |slot, index|
+      next if index < already_generated
+
       model = MODEL_SPLIT[index % MODEL_SPLIT.size]
       context = build_previous_context(focus_group)
 

@@ -87,7 +87,7 @@
           <div class="min-w-0">
             <span class="font-semibold"><%= persona.name %></span>
             <span class="text-sm text-gray-600 ml-2">
-              <%= [persona.demographics&.dig("wiek"), persona.demographics&.dig("miasto"), persona.demographics&.dig("zawod")].compact.join(" · ") %>
+              <%= ["wiek", "miasto", "zawod"].map { |k| FocusGroup.bucket_label(k, persona.demographics&.dig(k)) }.compact_blank.join(" · ") %>
             </span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
